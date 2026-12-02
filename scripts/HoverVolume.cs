@@ -1,12 +1,18 @@
 using Godot;
 using System;
 
-public partial class HoverVolume : Area3D, IHover
+public partial class HoverVolume : Area3D, IHover, IInteractable
 {
 	// Called when the node enters the scene tree for the first time.
 
 	[Export] MeshInstance3D highlightMeshNode;
 	private ShaderMaterial highlightShader;
+	[Signal]
+	public delegate void ShapeCastHoveringEventHandler(ShapeCast3D shape_cast);
+	[Signal]
+	public delegate void ShapeCastTriggeredEventHandler(ShapeCast3D shape_cast);
+	[Signal]
+	public delegate void ShapeCastReleasedEventHandler();
 	private bool canHover = true;
 	public override void _Ready()
 	{
@@ -22,15 +28,18 @@ public partial class HoverVolume : Area3D, IHover
 		//GD.Print("Hello?");
 	}
 
-    public void OnHover()
+    public void OnHover(ShapeCast3D shape_hovering)
     {
         if(highlightShader != null)
 		{
 			highlightShader.SetShaderParameter("size", 1.08);
+			/*
 			GD.Print(highlightShader.GetShaderParameter("size") + " is the value of size parameter");
 			GD.Print("Shader is not null!");
 			GD.Print(highlightShader);
 			GD.Print(highlightShader.ResourceName);
+			*/
+			EmitSignal(SignalName.ShapeCastHovering, shape_hovering);
 		}
 		else
 		{
@@ -56,4 +65,23 @@ public partial class HoverVolume : Area3D, IHover
         return true;
     }
 
+    public void OnInteract(Node3D interaction_source)
+    {
+        EmitSignal(SignalName.ShapeCastTriggered, interaction_source);
+    }
+
+    public bool CanInteract()
+    {
+		return true;
+    }
+
+    public void SetCanInteract(bool new_value)
+    {
+        return;
+    }
+
+    public void OnRelease()
+    {
+        return;
+    }
 }

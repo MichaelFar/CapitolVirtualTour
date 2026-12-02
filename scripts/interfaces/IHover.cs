@@ -4,7 +4,7 @@ using System;
 public interface IHover
 {
     
-    public void OnHover();
+    public void OnHover(ShapeCast3D shape_hovering);
     public void OffHover();
     public bool CanHover();
 
