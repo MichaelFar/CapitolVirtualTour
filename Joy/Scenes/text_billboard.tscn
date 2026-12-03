@@ -18,7 +18,7 @@ resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_4h7vy")
 
 [node name="TextBillboard" type="MeshInstance3D" unique_id=521224117 node_paths=PackedStringArray("vbox")]
-transform = Transform3D(-4.4847884e-08, 1.026, 0, 4.4847884e-08, 1.9603633e-15, -0.75, -1.026, -4.4847884e-08, -3.278354e-08, 0, 0, 0)
+transform = Transform3D(-1.1764936e-08, 1.026, 0, 1.1764936e-08, 1.9603633e-15, -0.36570248, -0.26915038, -4.4847884e-08, -1.5985362e-08, 0, 0, 0)
 mesh = SubResource("PlaneMesh_afj6i")
 script = ExtResource("1_4h7vy")
 title = "test"
