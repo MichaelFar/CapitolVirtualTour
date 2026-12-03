@@ -1,6 +1,6 @@
 using Godot;
 using System;
-public partial class TextBillboard : MeshInstance3D
+public partial class TextBillboard : MeshInstance3D, IInteractable
 {
 	private PackedScene paragraphScene = GD.Load<PackedScene>("res://Joy/Scenes/paragraph.tscn");
 
@@ -15,6 +15,9 @@ public partial class TextBillboard : MeshInstance3D
 
 	[Export]
 	private LabelSettings[] labelSet;
+
+	[Export]
+	private ScrollContainer scroll;
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -41,4 +44,23 @@ public partial class TextBillboard : MeshInstance3D
 	public override void _Process(double delta)
 	{
 	}
+
+    public void OnInteract(Node3D interaction_source)
+    {
+        scroll.ScrollVertical += 1;
+    }
+
+    public bool CanInteract()
+    {
+        return true;
+    }
+
+    public void SetCanInteract(bool new_value)
+    {
+    }
+
+    public void OnRelease()
+    {
+         scroll.ScrollVertical = 0;
+    }
 }
