@@ -7,6 +7,7 @@ public partial class HoverChecker : ShapeCast3D
 	// Called when the node enters the scene tree for the first time.
 	[Export]private Marker3D pickupParent;
 	[Export]private XRController3D hand;
+	[Export]private Node3D objectToFollow;
 	
 	public override void _Ready()
 	{
@@ -18,7 +19,9 @@ public partial class HoverChecker : ShapeCast3D
 	public override void _Process(double delta)
 	{
 		CheckForHoverObjects();
-		
+		//Rotation = hand.Rotation;
+		//GlobalPosition = hand.GlobalPosition;
+		TargetPosition = objectToFollow.Position;
 	}
 
 	public void CheckForHoverObjects()
@@ -63,7 +66,7 @@ public partial class HoverChecker : ShapeCast3D
 				
 				if(hover_object.CanHover())
 				{
-					hover_object.OnHover();
+					hover_object.OnHover(this);
 				}
 			}
 			

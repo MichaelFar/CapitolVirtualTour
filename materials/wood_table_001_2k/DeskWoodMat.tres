@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgwg61vrm0li2"]
+
+[ext_resource type="Texture2D" uid="uid://chtqpo0pg1nfh" path="res://materials/wood_table_001_2k/textures/wood_table_001_diff_2k.jpg" id="1_7gl7o"]
+[ext_resource type="Texture2D" uid="uid://bqs7q2h7ytaov" path="res://materials/wood_table_001_2k/textures/wood_table_001_arm_2k.png" id="2_8f3xn"]
+
+[resource]
+albedo_texture = ExtResource("1_7gl7o")
+metallic = 1.0
+metallic_texture = ExtResource("2_8f3xn")
+roughness_texture = ExtResource("2_8f3xn")

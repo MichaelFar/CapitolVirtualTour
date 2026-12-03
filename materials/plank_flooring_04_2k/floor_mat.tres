@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dncpmixxwoldn"]
+
+[ext_resource type="Texture2D" uid="uid://c4tg0q6l61wcx" path="res://materials/plank_flooring_04_2k/textures/plank_flooring_04_diff_2k.jpg" id="1_3ek1y"]
+[ext_resource type="Texture2D" uid="uid://lhr5nisneuuw" path="res://materials/plank_flooring_04_2k/textures/plank_flooring_04_arm_2k.png" id="2_q4ln2"]
+
+[resource]
+albedo_texture = ExtResource("1_3ek1y")
+metallic = 1.0
+metallic_texture = ExtResource("2_q4ln2")
+metallic_texture_channel = 1
+roughness_texture = ExtResource("2_q4ln2")
+roughness_texture_channel = 1
+uv1_scale = Vector3(10.02, 10.02, 10.02)

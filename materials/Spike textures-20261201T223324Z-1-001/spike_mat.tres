@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bki50h16cdins"]
+
+[ext_resource type="Texture2D" uid="uid://dlgafucc024cl" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_albedo.jpeg" id="1_hbfhi"]
+[ext_resource type="Texture2D" uid="uid://c12eu0sitewca" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_metallic.jpeg" id="2_8agh8"]
+[ext_resource type="Material" uid="uid://b37dg1agsyl30" path="res://shaders/HighlightShader.tres" id="3_h3pxq"]
+[ext_resource type="Texture2D" uid="uid://6apmtb3y7oqy" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_normal.png" id="4_urv75"]
+[ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="5_wwh0v"]
+
+[resource]
+resource_local_to_scene = true
+resource_name = "Spike"
+next_pass = ExtResource("3_h3pxq")
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_hbfhi")
+metallic = 1.0
+metallic_texture = ExtResource("2_8agh8")
+roughness_texture = ExtResource("5_wwh0v")
+emission_enabled = true
+normal_enabled = true
+normal_texture = ExtResource("4_urv75")
