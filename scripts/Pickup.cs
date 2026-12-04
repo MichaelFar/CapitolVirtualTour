@@ -20,15 +20,19 @@ public partial class Pickup : RigidBody3D, IInteractable
     public void OnInteract(Node3D interaction_source)
     {
 		Node3D interaction_source_check = interaction_source;
+		HoverChecker hover_checker = interaction_source as HoverChecker;
+		
 		if(presentShapeCast != null)
 		{
 			interaction_source_check = presentShapeCast;
 		}
-        Reparent(interaction_source);
+		Reparent(interaction_source);
 		GlobalPosition = interaction_source.GlobalPosition;
 		Freeze = true;
 		SetCanInteract(false);
 		GD.Print("Picking up object");
+		
+		
     }
 
     public bool CanInteract()

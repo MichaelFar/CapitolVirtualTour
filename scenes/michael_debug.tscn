@@ -5,10 +5,52 @@
 [ext_resource type="PackedScene" uid="uid://6re0pt737gpr" path="res://Joy/Scenes/text_billboard.tscn" id="2_42c5h"]
 [ext_resource type="Script" uid="uid://dayowdewkn7ik" path="res://scripts/HoverVolume.cs" id="2_bm73g"]
 [ext_resource type="Material" uid="uid://dncpmixxwoldn" path="res://materials/plank_flooring_04_2k/floor_mat.tres" id="2_tksun"]
+[ext_resource type="Texture2D" uid="uid://dlgafucc024cl" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_albedo.jpeg" id="3_acfxo"]
 [ext_resource type="PackedScene" uid="uid://bq0eevv51q703" path="res://scenes/XRController.tscn" id="3_bm73g"]
-[ext_resource type="Material" uid="uid://bki50h16cdins" path="res://materials/Spike textures-20261201T223324Z-1-001/spike_mat.tres" id="3_qssnw"]
+[ext_resource type="Texture2D" uid="uid://c12eu0sitewca" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_metallic.jpeg" id="4_hvbg3"]
+[ext_resource type="Texture2D" uid="uid://6apmtb3y7oqy" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_normal.png" id="5_f4sij"]
 [ext_resource type="Material" uid="uid://cgwg61vrm0li2" path="res://materials/wood_table_001_2k/DeskWoodMat.tres" id="5_ocqdx"]
+[ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="6_jffyd"]
 [ext_resource type="PackedScene" uid="uid://chhg4x1bpw081" path="res://scenes/rail_spike_object.tscn" id="7_lh3q3"]
+
+[sub_resource type="Shader" id="Shader_yarnt"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_front, unshaded;
+
+uniform vec4 color : source_color = vec4(1,0,0,1);
+uniform float size : hint_range(1.0, 1.5, 0.01) = 1.00;
+
+void vertex() {
+	VERTEX *= size;
+}
+
+void fragment() {
+	ALBEDO = color.rgb;
+	ALPHA = color.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ajqig"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_yarnt")
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/size = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uniyn"]
+resource_local_to_scene = true
+resource_name = "Spike"
+next_pass = SubResource("ShaderMaterial_ajqig")
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("3_acfxo")
+metallic = 1.0
+metallic_texture = ExtResource("4_hvbg3")
+roughness_texture = ExtResource("6_jffyd")
+emission_enabled = true
+normal_enabled = true
+normal_texture = ExtResource("5_f4sij")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_bvtqu"]
 _surfaces = [{
@@ -25,7 +67,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_hjgwc"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_axbg7"]
 resource_local_to_scene = true
 resource_name = "Spike1"
 _surfaces = [{
@@ -35,7 +77,7 @@ _surfaces = [{
 "index_count": 1428,
 "index_data": PackedByteArray("OQCsACcAJwBmADkAaQAnAKwArAADAGkAOQBmAK0ArQCuADkAZgAnAK8ArwCtAGYArgCtALAAsACtAK8AsACxAK4AdgBpAAMAAwA6AHYAdgA6ALIAsQCwADwAPAApALEAPACwAGgArwBoALAAKQA8AGcAaABnADwAZwA9ACkAaACvALMAswCvACcAJwBpALMAswBqAGgAZwBoAGoAtACzAGkAagCzALQAaQB2ALQAPQBnACgAagAoAGcAKAAAAD0AtAC1AGoAKABqALUAAAAoAGsAtQBrACgAawAqAAAAtgAqAGsAtQC0ALcAtwC0AHYAawC1ALgAtwC4ALUAawC5ALYAuAC5AGsAugC2ALkAuQC7ALoAuwC5ALgAvAC6ALsAdgC9ALcAsgC9AHYAvQCyAL4AvgC/AL0AtwC9AL8AvwC+AMAAvwDBALcAuAC3AMEAwADCAL8AwQC/AMIAwwDCAMAAwAA7AMMAdADDADsAOwB1AHQAwgDDAMQAxADDAHQAdAB1AAEAwQDFALgAuADFALsAwgDGAMEAxQDBAMYAxADGAMIAxgDHAMUAyAC7AMUAxQDHAMgAuwDIALwAQADHAMYAyADHAEAAxgDEAEAAvADIAGwAQABsAMgAbAA+ALwAPgBsAD8APwBsAEAAPwBtAD4AAgBtAD8AQABvAD8AbwBAAMQAPwBuAAIAbgA/AG8AQQACAG4AxADJAG8AdADJAMQAbwDKAG4AygBvAMkAbgBwAEEAcABuAMoAQwBBAHAAyQB0AMsAAQDLAHQAywABAMwAywDNAMkAyQDNAMoAzAAYAMsAzQDLABgAcwAYAMwAzABCAHMAGADOAM0AzgAYAHMAcgDKAM0AzQDOAHIAygByAHAAzwBzAEIAcwDPAM4AQgDQAM8AzgDPACsAKwDPANAAKwByAM4A0AAsACsAcQBwAHIAcgArAHEAcQArACwAcABxAEMALABDAHEAdwAiANEAIgB3ABcAFwDSACIA0gAXAEgASAB5ANIAeQBIACQAegAiANIA0wDSAHkA0gDTAHoAIgB6AEUARQDRACIAIwBFAHoA0QBFANQA1ABFACMA1QB6ANMAegDVACMAeQDWANMA0wDXANUA1wDTANYA1gB5ANgAJADYAHkA1gDZANcA2gDYACQA2ADbANYA2wDYANoA2QDWANsAJAB8ANoAewDaAHwAfADcAHsA2gDdANsA3QDaAHsA2wDeANkA3gDbAN0A3wB7ANwAewDfAN0A3ABKAN8A4ADdAN8A3QDgAN4AfgDfAEoA3wB+AOAASgAOAH4AfgAOAH8AfwB9AH4A4AB+AH0AfQB/AIAAfQDhAOAAgADhAH0A3gDgAOEA4QCAACUAJQDiAOEA4QDiAN4A4gAlAOMA3gDiAOQA4wDkAOIA5ADZAN4A5ADjAOUA2QDkAOYA5QDmAOQA5gDXANkA5gDlAOcA1wDmAOgA5wDoAOYA6ADVANcA6ADnAB4A1QDoAOkAHgDpAOgA6QAjANUA6QAeAIEAgQAeAEsAIwDpAOoAgQDqAOkASwDrAIEA6wBLAAwADABMAOsAgQDrAEwATABJAIEA6gCBAEkA6gDsACMASQDsAOoAIwDsANQA7ABJACYAJgDUAOwA7QDUACYA1ADtANEAJgDuAO0AeADRAO0A0QB4AHcARAB3AHgAggDtAO4A7QCCAHgA7gBHAIIAeACDAEQAgwB4AIIARgBEAIMAgwDvAEYAggCEAIMA7wCDAIQAhACCAEcAhADwAO8ARwDxAIQADQDwAIQAhADxAA0AEQCFAE0ATQBOABEA8gBNAIUATgBNAPIAhQBPAPIA8gA3AE4ANwDyAIcA8gBPAIYAhgCHAPIAhwDzADcA9AA3APMAhwCGAIoAigDzAIcA9QCGAE8ATwAVAPUAhgD1AFAAUACKAIYA9gD1ABUAFQD3APYA+ABQAPUA9QD2APgA+QD2APcA9wCJAPkA+gD4APYA9gD5APoA+wD5AIkAiQAhAPsA/AD6APkA+QD7APwA/QD7ACEA/AD7AP0AIQD+AP0AkgD9AP4A/gCRAJIA/QD/APwA/wD9AJIAkACSAJEAkgCQAP8AkQAPAJAAkAAPAAABAAEBAZAA/wCQAAEBAQEAAQIB/AD/AAMBAQEDAf8AAgGPAAEBAwEBAY8AjwACAQQBBAEFAY8AjwAFAQMBBQEEATgAAwEGAfwABgEDAQUB+gD8AAYBOAAHAQUBBQEHAQYBBgEIAfoACAEGAQcB+AD6AAgBCQEHATgABwEJAQgBOAAKAQkBCAELAfgACwEIAQkBUAD4AAsBDAEJAQoBCQEMAQsBCgENAQwBCwEOAVAADgELAQwBigBQAA4BiwAMAQ0BDAGLAA4BDQEWAIsADgEPAYoADwEOAYsAigAPARABEAHzAIoA8wAQAfQAiwARAQ8BEQGLABYAEAEPAREB9AAQARIBEQESARABEgETAfQAFgBRABEBEgERAVEAUQAWAFMAEwESAYgAUQCIABIBiABSABMBUwCNAFEAiABRAI0AjQBTAI4AjgA2AI0AjQCMAIgAUgCIAIwAjACNADYAjAAUAVIANgAVAYwAFAGMABUBFQEQABQBBgBVABYBFgGTAAYAlAAWAVUAkwAWAZQAVQAZAJQAlABUAJMAVACUABcBFwEYAVQAGQEYARcBVgAXAZQAlAAZAFYAFwEaARkBGgEXAVYAGwEZARoBGgGWABsBLQAbAZYAVgBXABoBlgAaAVcAlgAcAS0ABQAtABwBHAGVAAUAlQAcAZYAlgBYAJUAVwBYAJYAHQFWABkAVwBWAB0BGQAeAR0BWABXAJcAHQGXAFcAlwASAFgAGgAdAR4BlwAdARoAHgEfARoAEgCXAC8AGgAvAJcALwAgARIAmQAaAB8BLwAaAJkAHwEhAZkAIAEvACIBmQAiAS8AIgGYACABmQAhAS4AHACYACIBIgGaABwAmgAiAZkAIwEcAJoALgCcAJkAmQCcAJoAnAAuAJ0AmgAkASMBJAGaAJwAmwAjASQBnQAlAZwAnAAlASQBJQGdAJ4AJAEbAJsAGwAkASUBBACbABsAGwAxAAQAJQEwABsAMQAbADAAngAwACUBMAAdADEAMACeAAcABwAdADAAJgEnAVkAWQAKACYBJwEmATIAWQAnAZ8AMgCfACcBnwAoAVkAKAGfACkBKQEqASgBnwAyAKAAoAApAZ8AWgCgADIAMgCiAFoAKQGgAKEAoQCgAFoAKgEpASsBoQArASkBKwEsASoBXAAsASsBKwEtAVwALQErAaEApABcAC0BWgCjAKEALQEuAaQApAAuAS8BLwEJAKQAMAEvAS4BLgEtATABoQAwAS0BWwAwAaEAoQCjAFsAWwCjAKUApQCjAFoApQBeAFsAWgCmAKUApgBaAKIAogBgAKYAXgClAF0AXQClAKYAXQCnAF4AXwCmAGAApgBfAF0AYAAUAF8AEwCnAF0AIABfABQAXQBfACAAFAAxASAAXQBhABMAIABhAF0AqAAgADEBYQAgAKgAMQEyAagAEwBhADMBqAAzAWEAMwFiABMAYgAzAWMAYwAzAagAYwA0AGIAqgCoADIBqACqAGMAMgEzAKoAqQA0AGMAqgAzADQBNAE1AaoAYwCqADUBNQE0ATYBYwA3AakANQE3AWMAOAGpADcBNgE5ATUBNwE1ATkBOQE2AToBNwE7ATgBOQE7ATcBZAA4ATsBOgFlADkBOwE5AWUAZQA6AQsACwA1AGUAZQCrADsBOwGrAGQAqwBlADUACABkAKsANQAfAKsAqwAfAAgA"),
 "lods": [0.17420219, PackedByteArray("OQADACcAJwBmADkAOQBmADwAPABmACcAPAApADkAKQA8AGcAZwA9ACkAJwBoADwAaABnADwAaQAnAAMAaAAnAGkAPQBnACgAKAAAAD0AZwBoAGoAagAoAGcAaQBqAGgAAAAoAGsAagBrACgAawAqAAAAPgAqAGsAawBqAEAAagBpAEAAawBsAD4AbABrAEAAPgBsAD8APwBsAEAAPwBtAD4AAgBtAD8APwBuAAIAQQACAG4AbgA/AG8AQABvAD8AbgBwAEEAcABuAG8AQwBBAHAAcABxAEMALABDAHEAbwByAHAAcQBwAHIAcQArACwAcgArAHEAQgAsACsAcgBvABgAKwByABgAQAAYAG8AKwBzAEIAGABzACsAAQBCAHMAcwAYAAEAAQAYAHQAdAAYAEAAdAB1AAEAOwB1AHQAQAB2AHQAdAB2ADsAQABpAHYAdgA6ADsAdgBpAAMAAwA6AHYAdwAiAHgAIgB3ABcARAB3AHgAIgAXAEgASAB5ACIAeQBIACQAegAiAHkAJAB7AHkAJAB8AHsAfABKAHsAewB9AHkAegB5AH0AfgB7AEoAewB+AH0ASgAOAH4AfgAOAH8AfwB9AH4AfQB/AIAAfQCAACUAJQB6AH0AegAlAB4AIgB6AEUARQB4ACIAHgAjAHoAIwBFAHoAIwAeAIEAJgBFACMAeABFACYAIwCBACYAgQAeAEsAgQBJACYATABJAIEASwBMAIEATABLAAwAJgCCAHgAJgBHAIIAgwB4AIIAeACDAEQARgBEAIMAggCEAIMARgCDAIQAhACCAEcAhAANAEYARwANAIQAEQCFAE0ATQBOABEAhQBPAE0ATQA3AE4ATQBPAIYAFQCGAE8ANwBNAIcAhgCHAE0AhgAVAFAANwCHAIgAiQBQABUAiABSADcAhwCGAIoAUACKAIYAUQCIAIcAhwCKAFEAigBQAIsAUACJAIsAiwBRAIoAUgCIAIwAjAAQAFIANgAQAIwAjQCMAIgAjACNADYAiABRAI0AjgA2AI0AjQBTAI4AUwCNAFEAUQAWAFMAUQCLABYAOAAWAIsAiwCPADgAjwCLAIkAjwAPADgADwCPAJAAkQAPAJAAkgCPAIkAkgCQAI8AkACSAJEAkgCJACEAIQCRAJIABgBVAJMAlACTAFUAlABUAJMALQBUAJQAVQAZAJQABQAtAJUAlgCVAC0AlACWAC0AlgBYAJUAlAAZAFYAlgCUAFYAVwBYAJYAVgBXAJYAWABXAJcAVgCXAFcAlwASAFgAGgBWABkAlwBWABoAEgCXAC8AGgAvAJcALwCYABIAHACYAC8AmQAaABkALwAaAJkAGQAuAJkALwCaABwAmgAvAJkAmwAcAJoALgCcAJkAmQCcAJoAnAAuAJ0AnACdAJ4AmgAbAJsAGwCaAJwABACbABsAGwAxAAQAnAAwABsAMQAbADAAngAwAJwAMAAdADEAMACeAAcABwAdADAAMgCfAFkAWQAKADIAnwBcAFkAnwAyAKAAoQBcAJ8AnwCgAKEAWgCgADIAoQCgAFoAMgCiAFoAWgCjAKEAoQBbAFwAoQCjAFsApABcAFsAWwAJAKQAWwCjAKUApQCjAFoApQBeAFsApgBaAKIAWgCmAKUAogBgAKYAXgClAF0AXQClAKYAXQCnAF4AXwCmAGAApgBfAF0AYAAUAF8AEwCnAF0AIABfABQAXQBfACAAXQBhABMAIABhAF0AYQBiABMAqAAgABQAYQAgAKgAFAAzAKgAYgBhAGMAYwBhAKgAYwA0AGIAqQA0AGMAqgCoADMAqACqAGMAqgAzAAsAZACpAGMACwBlAKoAYwCqAGUACwA1AGUAYwCrAGQAZQCrAGMAqwBlADUACABkAKsANQAfAKsAqwAfAAgA"), 0.7063954, PackedByteArray("OQADACcAAwA6ACcAJwA6ADsAOQAnADwAPAApADkAKQA8AD0APQA8ACgAJwAoADwAKAAAAD0AKAAqAAAAPgAqACgAKAA/AD4APwACAD4APwAoAEAAAgA/AEAAKAAnAEAAQQACAEAAGAAnADsAQAAnABgAGAA7AAEAAQBCABgAKwBAABgAQAArAEEAKwAYAEIAQQArAEMAQgAsACsALABDACsARAAiAEUARgBEAA0ARwANAEQARABFAEcAJgBHAEUAIgBEABcAIgAXAEgASAAkACIAIgAjAEUAJgBFACMAIwAiACQAIwBJACYAIwAkAA4ADgAkAEoAJQAjAA4AIwAlAB4AIwAeAEkASQAeAEsASwBMAEkATABLAAwATQBOABEAEQBPAE0ATQA3AE4ATwA3AE0ANwBPAFAATwAVAFAAIQBQABUAOABQACEADwA4ACEAOAAWAFAANwBQAFEAUQBQABYAUQBSADcAUQAWAFMAUQAQAFIAUQBTADYAEABRADYAVAAGAFUAVQAZAFQAVAAZAFYALQBUAFYAGgBWABkAGQAuABoAVgBXAC0AVwBWABoAVwBYAC0ALQBYAAUAVwASAFgAEgBXAC8AGgAvAFcALwAcABIALwAbABwAGwAvABoABAAcABsAGwAxAAQAGgAwABsAMQAbADAALgAwABoAMAAdADEAMAAuAAcABwAdADAAWQAKADIAWQAyAFoAWQBaAFsAWwBcAFkAWwAJAFwAXQBbAFoAXQBeAFsAXwBaADIAWgBfAF0AMgBgAF8AEwBeAF0AYAAUAF8AIABfABQAXQBfACAAFAAzACAAXQBhABMAIABhAF0AYQBiABMAYgBhAGMAYwBhACAAYwA0AGIAZAA0AGMAYwAfAGQACABkAB8AIABlAGMAZQAfAGMAZQAgADMAHwBlADUAZQAzAAsACwA1AGUA"), 1.8343674, PackedByteArray("DQAiACMAIgANABcAFwAkACIAIwAiACQAIwAkAA4AJQAjAA4AJgANACMAIwAlAB4AIwAeACYAJgAeAAwAAwAnACgAKAApAAMAKQAoAAAAGAAnAAMAKAAnABgAGAADAAEAKAAqAAAAKAACACoAKwAoABgAKAArAAIAKwAYAAEAAgArACwAAQAsACsABgAZAC0ALQAZABoAGQAuABoALQASAAUALwASAC0AGgAvAC0ALwAcABIALgAwABoAMAAuAAcABwAdADAAMAAdADEALwAbABwAGwAvABoAGgAwABsAMQAbADAABAAcABsAGwAxAAQACgAyAAkAEwAJADIAMgAUABMAEwAUACAAFAAzACAAHwATACAAHwA0ABMACAA0AB8AIAA1AB8ANQAgADMANQAzAAsANgAQADcANwAVADYAFQA3ABEANgAVABYAOAAWABUAOAAVACEADwA4ACEA"), 4.331775, PackedByteArray("AQACABgAAAAYAAIAGAADAAEAAAADABgABgAZAAUABQAZABoAGgASAAUAGQAHABoAGwASABoAGgAHABsAEgAbABwABAAcABsABAAbAAcABwAdAAQAFwAeAAwAHgAXAA4ADAANABcAHwATACAACAATAB8AIAALAB8AFAALACAAEwAUACAACgAUABMAEwAJAAoAFQAQABEAEAAVABYADwAWABUADwAVACEA"), 6.497663, PackedByteArray("AAABAAIAAAADAAEABgASAAUABAASAAYABgAHAAQACAATABQAFAALAAgACgAUABMAEwAJAAoAFQAQABEAEAAVABYADwAWABUADAANABcADAAXAA4A"), 9.746494, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADwAQABEA")],
-"material": ExtResource("3_qssnw"),
+"material": SubResource("StandardMaterial3D_uniyn"),
 "name": "Spike",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -166,17 +208,17 @@ next_pass = SubResource("ShaderMaterial_6cvb5")
 [sub_resource type="BoxMesh" id="BoxMesh_hjgwc"]
 material = SubResource("StandardMaterial3D_qssnw")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_b13hh"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_kvsxp"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acfxo"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tct2l"]
 resource_local_to_scene = true
 transparency = 1
-albedo_texture = SubResource("ViewportTexture_b13hh")
+albedo_texture = SubResource("ViewportTexture_kvsxp")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_hvbg3"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_aukly"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_acfxo")
+material = SubResource("StandardMaterial3D_tct2l")
 
 [sub_resource type="BoxMesh" id="BoxMesh_al6tu"]
 lightmap_size_hint = Vector2i(22, 29)
@@ -206,7 +248,7 @@ highlightMeshNode = NodePath("../Spike_Low/Spike1")
 [node name="Spike_Low" parent="BasePickupObject" unique_id=806078658 instance=ExtResource("2_6cvb5")]
 
 [node name="Spike1" parent="BasePickupObject/Spike_Low" index="0" unique_id=45440370]
-mesh = SubResource("ArrayMesh_hjgwc")
+mesh = SubResource("ArrayMesh_axbg7")
 
 [node name="RailSpikePickup" parent="." unique_id=366784053 instance=ExtResource("7_lh3q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39878276, 0.6255653, -1.5194871)
@@ -301,7 +343,7 @@ transform = Transform3D(3.059797e-07, 0, 1, 0, 1, 0, -1, 0, 3.059797e-07, -1.089
 
 [node name="TextBillboard" parent="." unique_id=521224117 instance=ExtResource("2_42c5h")]
 transform = Transform3D(1.3454365e-07, -1.026, 2.8660285e-15, 4.4847884e-08, 1.960363e-15, -0.75, 1.026, 1.3454365e-07, 3.2783543e-08, -0.1376524, 0.84375596, 0.13823164)
-mesh = SubResource("PlaneMesh_hvbg3")
+mesh = SubResource("PlaneMesh_aukly")
 title = "title"
 paragraphs = PackedStringArray("A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. ", "A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. ")
 

@@ -13,6 +13,7 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 	public delegate void ShapeCastTriggeredEventHandler(ShapeCast3D shape_cast);
 	[Signal]
 	public delegate void ShapeCastReleasedEventHandler();
+	public bool isHoldingObject = false;
 	private bool canHover = true;
 	public override void _Ready()
 	{
