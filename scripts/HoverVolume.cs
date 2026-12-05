@@ -8,9 +8,9 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 	[Export] MeshInstance3D highlightMeshNode;
 	private ShaderMaterial highlightShader;
 	[Signal]
-	public delegate void ShapeCastHoveringEventHandler(ShapeCast3D shape_cast);
+	public delegate void ShapeCastHoveringEventHandler(Node3D reparent_object, Node interaction_source);
 	[Signal]
-	public delegate void ShapeCastTriggeredEventHandler(ShapeCast3D shape_cast);
+	public delegate void ShapeCastTriggeredEventHandler(Node3D reparent_object, Node interaction_source);
 	[Signal]
 	public delegate void ShapeCastReleasedEventHandler();
 	public bool isHoldingObject = false;
@@ -66,9 +66,9 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
         return true;
     }
 
-    public void OnInteract(Node3D interaction_source)
+    public void OnInteract(Node3D reparent_object, Node interaction_source)
     {
-        EmitSignal(SignalName.ShapeCastTriggered, interaction_source);
+        EmitSignal(SignalName.ShapeCastTriggered, reparent_object, interaction_source);
     }
 
     public bool CanInteract()

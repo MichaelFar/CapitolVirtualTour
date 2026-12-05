@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 public partial class HoverChecker : ShapeCast3D
 {
@@ -8,6 +9,7 @@ public partial class HoverChecker : ShapeCast3D
 	[Export]private Marker3D pickupParent;
 	[Export]private XRController3D hand;
 	[Export]private Node3D objectToFollow;
+	private bool isHolding = false;
 	
 	public override void _Ready()
 	{
@@ -44,7 +46,7 @@ public partial class HoverChecker : ShapeCast3D
 				{
 					if(hand.IsButtonPressed("trigger_click"))
 					{
-						interactable_object.OnInteract(pickupParent);
+						interactable_object.OnInteract(pickupParent, this);
 						GD.Print("Interacted with object");
 					}
 					
@@ -75,5 +77,13 @@ public partial class HoverChecker : ShapeCast3D
 		SceneTreeTimer timer = GetTree().CreateTimer(0.01);
 		timer.Timeout += () => CheckForHoverObjects();
 		*/
+	}
+	public void SetIsHolding(bool new_value)
+	{
+		isHolding = new_value;
+	}
+	public bool GetIsHolding()
+	{
+		return isHolding;
 	}
 }
