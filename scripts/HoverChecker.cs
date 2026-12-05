@@ -8,7 +8,9 @@ public partial class HoverChecker : ShapeCast3D
 	// Called when the node enters the scene tree for the first time.
 	[Export]private Marker3D pickupParent;
 	[Export]private XRController3D hand;
+	[Export]private MeshInstance3D handMesh; 
 	[Export]private Node3D objectToFollow;
+	[Signal]public delegate void PickedUpStateChangedEventHandler(bool is_held);
 	private bool isHolding = false;
 	
 	public override void _Ready()
@@ -56,6 +58,7 @@ public partial class HoverChecker : ShapeCast3D
 					if(!hand.IsButtonPressed("trigger_click"))
 					{
 						interactable_object.OnRelease();
+						SetIsHolding(false);
 					}
 				}
 				
@@ -73,6 +76,11 @@ public partial class HoverChecker : ShapeCast3D
 			}
 			
 		}
+		if(!hand.IsButtonPressed("trigger_click"))
+		{
+			//interactable_object.OnRelease();
+			SetIsHolding(false);
+		}
 		/*
 		SceneTreeTimer timer = GetTree().CreateTimer(0.01);
 		timer.Timeout += () => CheckForHoverObjects();
@@ -81,6 +89,8 @@ public partial class HoverChecker : ShapeCast3D
 	public void SetIsHolding(bool new_value)
 	{
 		isHolding = new_value;
+		handMesh.Visible = !new_value;
+		EmitSignal(SignalName.PickedUpStateChanged, !isHolding);
 	}
 	public bool GetIsHolding()
 	{
