@@ -40,7 +40,7 @@ public partial class Watch : Area3D, IInteractable
 		GetTree().ChangeSceneToFile(nextScene);
 	}
 
-    public void OnInteract(Node3D interaction_source)
+    public void OnInteract(Node3D reparent_object, Node interaction_source)
     {
 		Debug.Print("Starting Timer");
 		timer.Start();

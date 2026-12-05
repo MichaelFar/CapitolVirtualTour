@@ -8,6 +8,8 @@ public partial class Pickup : RigidBody3D, IInteractable
 	private bool isPickedUp = false;
 	[Signal]public delegate void PickedUpStateChangedEventHandler(bool is_picked_up);
 	private ShapeCast3D presentShapeCast;
+
+	private HoverChecker hoverChecker;
 	public override void _Ready()
 	{
 	}
@@ -17,18 +19,44 @@ public partial class Pickup : RigidBody3D, IInteractable
 	{
 	}
 
-    public void OnInteract(Node3D interaction_source)
+    public void OnInteract(Node3D reparent_object,Node interaction_source)
     {
-		Node3D interaction_source_check = interaction_source;
+		//Node3D interaction_source_check = interaction_source;
+		HoverChecker hover_checker = interaction_source as HoverChecker;
+		/*
 		if(presentShapeCast != null)
 		{
 			interaction_source_check = presentShapeCast;
 		}
-        Reparent(interaction_source);
-		GlobalPosition = interaction_source.GlobalPosition;
+		*/
+		if(hover_checker != null)
+		{
+			
+			if(hover_checker.GetIsHolding())
+			{
+				return;
+			}
+			
+			
+			hover_checker.SetIsHolding(true);
+			//PickedUpStateChanged += hover_checker.SetIsHolding;
+			hoverChecker = hover_checker;
+			
+		}
+		/*
+		if(hoverChecker == null)
+		{
+			return;
+		}
+		*/
+
+		Reparent(reparent_object);
+		GlobalPosition = reparent_object.GlobalPosition;
 		Freeze = true;
 		SetCanInteract(false);
 		GD.Print("Picking up object");
+		
+		
     }
 
     public bool CanInteract()
@@ -41,6 +69,12 @@ public partial class Pickup : RigidBody3D, IInteractable
 		Freeze = false;
         SetCanInteract(true);
 		Reparent(GetTree().Root);
+		EmitSignal(SignalName.PickedUpStateChanged, false);
+		if(hoverChecker != null)
+		{
+			hoverChecker.SetIsHolding(false);
+			hoverChecker = null;
+		}
     }
 
     public void SetCanInteract(bool new_value)
