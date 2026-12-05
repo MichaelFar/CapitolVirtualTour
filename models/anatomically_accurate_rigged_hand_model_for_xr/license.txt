@@ -1,0 +1,11 @@
+Model Information:
+* title:	Anatomically Accurate Rigged Hand Model for XR
+* source:	https://sketchfab.com/3d-models/anatomically-accurate-rigged-hand-model-for-xr-86f37207468b427ead21e2eef820c06c
+* author:	Do_Neuroscience (https://sketchfab.com/liekere)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Anatomically Accurate Rigged Hand Model for XR" (https://sketchfab.com/3d-models/anatomically-accurate-rigged-hand-model-for-xr-86f37207468b427ead21e2eef820c06c) by Do_Neuroscience (https://sketchfab.com/liekere) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
