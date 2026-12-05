@@ -5,4 +5,3 @@
 [resource]
 font = ExtResource("1_iadkj")
 font_size = 35
-outline_color = Color(0, 0, 0, 1)

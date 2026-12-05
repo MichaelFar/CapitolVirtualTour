@@ -1,14 +1,25 @@
 using Godot;
 using System;
-public partial class TextBillboard : MeshInstance3D, IInteractable
+using System.Collections;
+using System.Diagnostics;
+public partial class TextBillboard : Node
 {
 	private PackedScene paragraphScene = GD.Load<PackedScene>("res://Joy/Scenes/paragraph.tscn");
+
+	[Export]
+	private LeftControllerReference controllerRef;
+	XRController3D leftController;
 
 	[Export]
 	private string title;
 
 	[Export]
+	private Label headerLabel;
+
+	[Export]
 	private string[] paragraphs;
+	[Export]
+	private int[] subheading;
 
 	[Export]
 	private VBoxContainer vbox;
@@ -19,48 +30,58 @@ public partial class TextBillboard : MeshInstance3D, IInteractable
 	[Export]
 	private ScrollContainer scroll;
 
+	[Export]
+	private AnimationPlayer animation;
+	private bool opened;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var titleNode = paragraphScene.Instantiate();
-		Label titleLabel = titleNode as Label;
-		titleLabel.Text = title;
-		titleLabel.LabelSettings = labelSet[1];
-		vbox.AddChild(titleLabel);
+		DoReady();
+	}
 
-		
+	private void DoReady()
+	{
+		opened = false;
 
-		foreach(string lines in paragraphs){
+		headerLabel.Text = title;
+
+		for (int i = 0; i < paragraphs.Length; i++)
+		{
 			var labelNode = paragraphScene.Instantiate();
 			Label newLabel = labelNode as Label;
-			newLabel.Text = lines;
-			newLabel.LabelSettings = labelSet[0];
+			newLabel.Text = paragraphs[i];
+			newLabel.LabelSettings = labelSet[subheading[i]];
 			vbox.AddChild(newLabel);
 		}
+
+		leftController = controllerRef.controller;
+
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if(leftController.IsButtonPressed("Trigger click")){
+			Debug.Print("Click");
+			if(opened){
+				animation.PlayBackwards("Shrink_Animation");
+				opened = false;
+			}
+			else{
+				animation.Play("Shrink_Animation");
+				opened = true;
+			}
+		}
+
+		if(opened){
+			if(Input.IsKeyPressed(Key.Up)){
+				scroll.ScrollVertical -= 2;
+			}
+			else if(Input.IsKeyPressed(Key.Down)){
+				scroll.ScrollVertical += 2;
+			}
+		}
+
 	}
-
-    public void OnInteract(Node3D interaction_source)
-    {
-        scroll.ScrollVertical += 1;
-    }
-
-    public bool CanInteract()
-    {
-        return true;
-    }
-
-    public void SetCanInteract(bool new_value)
-    {
-    }
-
-    public void OnRelease()
-    {
-         scroll.ScrollVertical = 0;
-    }
 }
