@@ -63,4 +63,10 @@ public partial class TextBillboard : MeshInstance3D, IInteractable
     {
          scroll.ScrollVertical = 0;
     }
+
+    public void OnInteract(Node3D reparent_object, Node interaction_source)
+    {
+        scroll.ScrollVertical += 1;
+    }
+
 }
