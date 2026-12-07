@@ -22,5 +22,5 @@ void fragment() {
 resource_local_to_scene = true
 render_priority = 1
 shader = SubResource("Shader_wvuen")
-shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/color = Color(0.22352941, 0.41960785, 1, 1)
 shader_parameter/size = 1.0

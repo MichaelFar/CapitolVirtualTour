@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class HoverVolume : Area3D, IHover, IInteractable
 {
@@ -7,6 +8,7 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 
 	[Export] MeshInstance3D highlightMeshNode;
 	private ShaderMaterial highlightShader;
+	private List<ShaderMaterial> highlightShaders = new List<ShaderMaterial>();
 	[Signal]
 	public delegate void ShapeCastHoveringEventHandler(Node interaction_source);
 	[Signal]
@@ -22,6 +24,15 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 		if(highlightMeshNode != null)
 		{
 			highlightShader = highlightMeshNode.Mesh.SurfaceGetMaterial(0).NextPass as ShaderMaterial;
+			for(int i = 0; i < highlightMeshNode.Mesh.GetSurfaceCount(); i++)
+			{
+				ShaderMaterial potential_shader = highlightMeshNode.Mesh.SurfaceGetMaterial(i).NextPass as ShaderMaterial;
+				if(potential_shader != null)
+				{
+					highlightShaders.Add(potential_shader);
+				}
+				
+			}
 		}
 	}
 
@@ -42,6 +53,10 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 			GD.Print(highlightShader);
 			GD.Print(highlightShader.ResourceName);
 			*/
+			foreach(ShaderMaterial i in highlightShaders)
+			{
+				i.SetShaderParameter("size", 1.08);
+			}
 			EmitSignal(SignalName.ShapeCastHovering, shape_hovering);
 		}
 		else
@@ -55,6 +70,10 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 		if(highlightShader != null)
 		{
 			highlightShader.SetShaderParameter("size", 1.00);
+			foreach(ShaderMaterial i in highlightShaders)
+			{
+				i.SetShaderParameter("size", 1.00);
+			}
 			EmitSignal(SignalName.OffHovered);
 		}
 	}
