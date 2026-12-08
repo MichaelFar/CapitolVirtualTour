@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://843835qcc2ej"]
+
+[ext_resource type="Script" uid="uid://c880w2y4dnw3i" path="res://scripts/StaticInteract.cs" id="1_dsm7l"]
+[ext_resource type="Script" uid="uid://dayowdewkn7ik" path="res://scripts/HoverVolume.cs" id="2_ataxk"]
+
+[sub_resource type="Shader" id="Shader_bm73g"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_front, unshaded;
+
+uniform vec4 color : source_color = vec4(1,0,0,1);
+uniform float size : hint_range(1.0, 1.5, 0.01) = 1.00;
+
+void vertex() {
+	VERTEX *= size;
+}
+
+void fragment() {
+	ALBEDO = color.rgb;
+	ALPHA = color.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_42c5h"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_bm73g")
+shader_parameter/color = Color(0.22352941, 0.41960785, 1, 1)
+shader_parameter/size = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ocqdx"]
+resource_local_to_scene = true
+next_pass = SubResource("ShaderMaterial_42c5h")
+
+[sub_resource type="BoxMesh" id="BoxMesh_tksun"]
+material = SubResource("StandardMaterial3D_ocqdx")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_42c5h"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="StaticInteractable" type="MeshInstance3D" unique_id=1751873240]
+transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, 0, 0, 0)
+mesh = SubResource("BoxMesh_tksun")
+script = ExtResource("1_dsm7l")
+
+[node name="HighlightVolume" type="Area3D" parent="." unique_id=213758598 node_paths=PackedStringArray("highlightMeshNode")]
+collision_layer = 2
+script = ExtResource("2_ataxk")
+highlightMeshNode = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HighlightVolume" unique_id=894472903]
+shape = SubResource("ConcavePolygonShape3D_42c5h")
+
+[connection signal="OffHovered" from="HighlightVolume" to="." method="SetIsHoveringFalse"]
+[connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="SetIsHoveringTrue"]
+[connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]
+[connection signal="ShapeCastTriggered" from="HighlightVolume" to="." method="OnInteract"]

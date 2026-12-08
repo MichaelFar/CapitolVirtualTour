@@ -7,7 +7,7 @@ public partial class HoverChecker : ShapeCast3D
 {
 	// Called when the node enters the scene tree for the first time.
 	[Export]private Marker3D pickupParent;
-	[Export]private XRController3D hand;
+	[Export]public XRController3D hand;
 	[Export]private MeshInstance3D handMesh; 
 	[Export]private Node3D objectToFollow;
 	[Signal]public delegate void PickedUpStateChangedEventHandler(bool is_held);
@@ -49,7 +49,7 @@ public partial class HoverChecker : ShapeCast3D
 					if(hand.IsButtonPressed("trigger_click"))
 					{
 						interactable_object.OnInteract(pickupParent, this);
-						GD.Print("Interacted with object");
+						//GD.Print("Interacted with object");
 					}
 					
 				}
@@ -58,6 +58,7 @@ public partial class HoverChecker : ShapeCast3D
 					if(!hand.IsButtonPressed("trigger_click"))
 					{
 						interactable_object.OnRelease();
+						//GD.Print("Interactable is " + (interactable_object as Node).Name);
 						SetIsHolding(false);
 					}
 				}
@@ -67,7 +68,7 @@ public partial class HoverChecker : ShapeCast3D
 			if(hover_object != null)
 			{
 				hoverObjectList.Add(hover_object);
-				GD.Print("Hover collider not null!");
+				//GD.Print("Hover collider not null!");
 				
 				if(hover_object.CanHover())
 				{

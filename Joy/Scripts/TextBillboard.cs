@@ -4,7 +4,7 @@ using System.Collections;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-public partial class TextBillboard : Node
+public partial class TextBillboard : Node, IInteract
 {
 	private PackedScene paragraphScene = GD.Load<PackedScene>("res://Joy/Scenes/paragraph.tscn");
 
@@ -115,4 +115,23 @@ public partial class TextBillboard : Node
 	private void _on_timer_timeout(){
 		delay = false;
 	}
+    public bool CanInteract()
+    {
+        return true;
+    }
+
+    public void SetCanInteract(bool new_value)
+    {
+    }
+
+    public void OnRelease()
+    {
+         scroll.ScrollVertical = 0;
+    }
+
+    public void OnInteract(Node3D reparent_object, Node interaction_source)
+    {
+        scroll.ScrollVertical += 1;
+    }
+
 }

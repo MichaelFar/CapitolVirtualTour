@@ -2,14 +2,38 @@
 
 [ext_resource type="Texture2D" uid="uid://dlgafucc024cl" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_albedo.jpeg" id="1_hbfhi"]
 [ext_resource type="Texture2D" uid="uid://c12eu0sitewca" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_metallic.jpeg" id="2_8agh8"]
-[ext_resource type="Material" uid="uid://b37dg1agsyl30" path="res://shaders/HighlightShader.tres" id="3_h3pxq"]
 [ext_resource type="Texture2D" uid="uid://6apmtb3y7oqy" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_normal.png" id="4_urv75"]
 [ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="5_wwh0v"]
+
+[sub_resource type="Shader" id="Shader_wvuen"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_front, unshaded;
+
+uniform vec4 color : source_color = vec4(1,0,0,1);
+uniform float size : hint_range(1.0, 1.5, 0.01) = 1.00;
+
+void vertex() {
+	VERTEX *= size;
+}
+
+void fragment() {
+	ALBEDO = color.rgb;
+	ALPHA = color.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ptpvg"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_wvuen")
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/size = 1.0
 
 [resource]
 resource_local_to_scene = true
 resource_name = "Spike"
-next_pass = ExtResource("3_h3pxq")
+next_pass = SubResource("ShaderMaterial_ptpvg")
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
 albedo_texture = ExtResource("1_hbfhi")

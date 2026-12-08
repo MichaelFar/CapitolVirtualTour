@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://da2r63qu5s3xj"]
+
+[ext_resource type="Script" uid="uid://7n8nkja262lw" path="res://scripts/ObjectSpawner.cs" id="1_fyb6n"]
+
+[node name="ObjectSpawner" type="Marker3D" unique_id=698880693]
+transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, 0, 0, 0)
+script = ExtResource("1_fyb6n")
