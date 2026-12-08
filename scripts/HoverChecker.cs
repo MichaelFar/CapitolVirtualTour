@@ -49,7 +49,7 @@ public partial class HoverChecker : ShapeCast3D
 					if(hand.IsButtonPressed("trigger_click"))
 					{
 						interactable_object.OnInteract(pickupParent, this);
-						GD.Print("Interacted with object");
+						//GD.Print("Interacted with object");
 					}
 					
 				}
@@ -58,7 +58,7 @@ public partial class HoverChecker : ShapeCast3D
 					if(!hand.IsButtonPressed("trigger_click"))
 					{
 						interactable_object.OnRelease();
-						GD.Print("Interactable is " + (interactable_object as Node).Name);
+						//GD.Print("Interactable is " + (interactable_object as Node).Name);
 						SetIsHolding(false);
 					}
 				}
@@ -68,7 +68,7 @@ public partial class HoverChecker : ShapeCast3D
 			if(hover_object != null)
 			{
 				hoverObjectList.Add(hover_object);
-				GD.Print("Hover collider not null!");
+				//GD.Print("Hover collider not null!");
 				
 				if(hover_object.CanHover())
 				{

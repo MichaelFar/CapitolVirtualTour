@@ -5,28 +5,52 @@
 [ext_resource type="Texture2D" uid="uid://cwphde5qqg574" path="res://materials/texturesRock-20261207T210329Z-1-001/texturesRock/Rock_Granite Block PBR1_BaseColor.1001.png" id="3_5v8fp"]
 [ext_resource type="Texture2D" uid="uid://11qpcxf74fgd" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_Height.png" id="4_lru3d"]
 [ext_resource type="Texture2D" uid="uid://b2whuad82eekb" path="res://materials/texturesRock-20261207T210329Z-1-001/texturesRock/Rock_Granite Block PBR1_Metallic.1001.png" id="5_6ibxh"]
-[ext_resource type="Material" uid="uid://b37dg1agsyl30" path="res://shaders/HighlightShader.tres" id="6_lru3d"]
 [ext_resource type="Texture2D" uid="uid://by8resipnn3qt" path="res://materials/texturesRock-20261207T210329Z-1-001/texturesRock/Rock_Granite Block PBR1_Normal.1001.png" id="6_pdrff"]
 [ext_resource type="Texture2D" uid="uid://x4c6utxnh1fu" path="res://materials/texturesRock-20261207T210329Z-1-001/texturesRock/Rock_Granite Block PBR1_Roughness.1001.png" id="7_8vfbl"]
+[ext_resource type="AudioStream" uid="uid://qp56o4dryroh" path="res://audio/Rock on table.mp3" id="8_lru3d"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wd65j"]
-size = Vector3(0.2, 0.2, 0.2)
+size = Vector3(0.12772217, 0.13013916, 0.14429931)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_al6tu"]
 size = Vector3(0.2, 0.2, 0.2)
 
+[sub_resource type="Shader" id="Shader_wvuen"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_front, unshaded;
+
+uniform vec4 color : source_color = vec4(1,0,0,1);
+uniform float size : hint_range(1.0, 1.5, 0.01) = 1.00;
+
+void vertex() {
+	VERTEX *= size;
+}
+
+void fragment() {
+	ALBEDO = color.rgb;
+	ALPHA = color.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5v8fp"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_wvuen")
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/size = 1.0
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_id1hj"]
 resource_name = "Granite Block PBR1"
-next_pass = ExtResource("6_lru3d")
+next_pass = SubResource("ShaderMaterial_5v8fp")
 vertex_color_use_as_albedo = true
+albedo_color = Color(0.50980395, 0.49019608, 0.5176471, 1)
 albedo_texture = ExtResource("3_5v8fp")
-metallic = 1.0
+metallic_specular = 0.0
 metallic_texture = ExtResource("5_6ibxh")
 roughness_texture = ExtResource("7_8vfbl")
-emission_enabled = true
 normal_enabled = true
 normal_texture = ExtResource("6_pdrff")
-heightmap_enabled = true
 heightmap_texture = ExtResource("4_lru3d")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_otgve"]
@@ -75,15 +99,20 @@ _data = {
 [node name="RockPickup" type="RigidBody3D" unique_id=380460483]
 collision_layer = 3
 collision_mask = 3
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_ncuu0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=319785026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0021667555, -0.0004943907, 0.00023803115)
 shape = SubResource("BoxShape3D_wd65j")
 
 [node name="HighlightVolume" type="Area3D" parent="." unique_id=347196961 node_paths=PackedStringArray("highlightMeshNode")]
 collision_layer = 2
 script = ExtResource("2_du2k4")
 highlightMeshNode = NodePath("../Rock/Rock")
+outlineStrength = 1.01
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HighlightVolume" unique_id=1176088458]
 shape = SubResource("BoxShape3D_al6tu")
@@ -98,4 +127,12 @@ mesh = SubResource("ArrayMesh_w5ov2")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Rock" unique_id=1610381082]
 libraries/ = SubResource("AnimationLibrary_hpdx0")
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1301716383]
+stream = ExtResource("8_lru3d")
+max_distance = 2.0
+
+[connection signal="CollidedWithSomething" from="." to="AudioStreamPlayer3D" method="play"]
 [connection signal="PickedUpStateChanged" from="." to="HighlightVolume" method="SetCanHover"]
+[connection signal="body_entered" from="." to="." method="OnCollideWithSomething"]
+[connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]
+[connection signal="ShapeCastTriggered" from="HighlightVolume" to="." method="OnInteract"]

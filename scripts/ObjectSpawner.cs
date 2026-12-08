@@ -18,5 +18,6 @@ public partial class ObjectSpawner : Marker3D
 		Node3D scene_instance = sceneToSpawn.Instantiate() as Node3D;
 		GetTree().Root.AddChild(scene_instance);
 		scene_instance.GlobalPosition = GlobalPosition;
+		GD.Print("Instantiating " + scene_instance.Name);
 	}
 }

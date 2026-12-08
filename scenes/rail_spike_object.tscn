@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c12eu0sitewca" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_metallic.jpeg" id="3_u7yyv"]
 [ext_resource type="Texture2D" uid="uid://6apmtb3y7oqy" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_normal.png" id="4_528ld"]
 [ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="5_sqay0"]
+[ext_resource type="AudioStream" uid="uid://cqc8oq742a0ln" path="res://audio/REALMETALSPIKE.mp3" id="7_u7yyv"]
 
 [sub_resource type="Shader" id="Shader_wvuen"]
 resource_local_to_scene = true
@@ -91,6 +92,8 @@ size = Vector3(0.2, 0.2, 0.2)
 collision_layer = 3
 collision_mask = 3
 continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_1uccc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=58586832]
@@ -109,7 +112,13 @@ highlightMeshNode = NodePath("../MeshInstance3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HighlightVolume" unique_id=1176088458]
 shape = SubResource("BoxShape3D_al6tu")
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1179597845]
+stream = ExtResource("7_u7yyv")
+max_distance = 2.0
+
+[connection signal="CollidedWithSomething" from="." to="AudioStreamPlayer3D" method="play"]
 [connection signal="PickedUpStateChanged" from="." to="HighlightVolume" method="SetCanHover"]
+[connection signal="body_entered" from="." to="." method="OnCollideWithSomething"]
 [connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="ReceiveShapeCast"]
 [connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]
 [connection signal="ShapeCastTriggered" from="HighlightVolume" to="." method="OnInteract"]

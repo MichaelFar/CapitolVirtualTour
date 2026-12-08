@@ -7,6 +7,7 @@ public partial class Pickup : RigidBody3D, IInteractable
 
 	private bool isPickedUp = false;
 	[Signal]public delegate void PickedUpStateChangedEventHandler(bool is_picked_up);
+	[Signal]public delegate void CollidedWithSomethingEventHandler(float from);
 	private ShapeCast3D presentShapeCast;
 
 	private HoverChecker hoverChecker;
@@ -85,5 +86,9 @@ public partial class Pickup : RigidBody3D, IInteractable
 	public void ReceiveShapeCast(ShapeCast3D incoming_shape_cast)
 	{
 		presentShapeCast = incoming_shape_cast;
+	}
+	public void OnCollideWithSomething(Node thing)
+	{
+		EmitSignal(SignalName.CollidedWithSomething, 0.0f);
 	}
 }

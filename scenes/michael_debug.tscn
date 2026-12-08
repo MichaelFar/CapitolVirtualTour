@@ -13,9 +13,14 @@
 [ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="6_jffyd"]
 [ext_resource type="PackedScene" uid="uid://chhg4x1bpw081" path="res://scenes/rail_spike_object.tscn" id="7_lh3q3"]
 [ext_resource type="PackedScene" uid="uid://da2r63qu5s3xj" path="res://scenes/object_spawner.tscn" id="10_f4sij"]
-[ext_resource type="PackedScene" uid="uid://843835qcc2ej" path="res://scenes/static_interactable.tscn" id="10_hvbg3"]
+[ext_resource type="PackedScene" uid="uid://c6ukvwbwlg4iw" path="res://scenes/RockPickupItem.tscn" id="11_uniyn"]
+[ext_resource type="PackedScene" uid="uid://bp2r23nku0l70" path="res://scenes/paper_pickup_object.tscn" id="12_axbg7"]
+[ext_resource type="PackedScene" uid="uid://dncb5cpl8mauo" path="res://scenes/downey_painting_interactable.tscn" id="15_ajqig"]
+[ext_resource type="PackedScene" uid="uid://fdf70exml02k" path="res://scenes/JamesPaintingInteractable.tscn" id="16_uniyn"]
+[ext_resource type="PackedScene" uid="uid://jhk4ugvuwsja" path="res://scenes/NootPaintingInteractable.tscn" id="17_axbg7"]
+[ext_resource type="PackedScene" uid="uid://djyxgms0i0vmw" path="res://scenes/gramophone_interactable.tscn" id="18_uniyn"]
 
-[sub_resource type="Shader" id="Shader_f4sij"]
+[sub_resource type="Shader" id="Shader_axbg7"]
 resource_local_to_scene = true
 code = "shader_type spatial;
 render_mode blend_mix, cull_front, unshaded;
@@ -33,17 +38,17 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jffyd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kvsxp"]
 resource_local_to_scene = true
 render_priority = 1
-shader = SubResource("Shader_f4sij")
+shader = SubResource("Shader_axbg7")
 shader_parameter/color = Color(1, 0, 0, 1)
 shader_parameter/size = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yarnt"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tct2l"]
 resource_local_to_scene = true
 resource_name = "Spike"
-next_pass = SubResource("ShaderMaterial_jffyd")
+next_pass = SubResource("ShaderMaterial_kvsxp")
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
 albedo_texture = ExtResource("3_acfxo")
@@ -69,7 +74,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ajqig"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_aukly"]
 resource_local_to_scene = true
 resource_name = "Spike1"
 _surfaces = [{
@@ -79,7 +84,7 @@ _surfaces = [{
 "index_count": 1428,
 "index_data": PackedByteArray("OQCsACcAJwBmADkAaQAnAKwArAADAGkAOQBmAK0ArQCuADkAZgAnAK8ArwCtAGYArgCtALAAsACtAK8AsACxAK4AdgBpAAMAAwA6AHYAdgA6ALIAsQCwADwAPAApALEAPACwAGgArwBoALAAKQA8AGcAaABnADwAZwA9ACkAaACvALMAswCvACcAJwBpALMAswBqAGgAZwBoAGoAtACzAGkAagCzALQAaQB2ALQAPQBnACgAagAoAGcAKAAAAD0AtAC1AGoAKABqALUAAAAoAGsAtQBrACgAawAqAAAAtgAqAGsAtQC0ALcAtwC0AHYAawC1ALgAtwC4ALUAawC5ALYAuAC5AGsAugC2ALkAuQC7ALoAuwC5ALgAvAC6ALsAdgC9ALcAsgC9AHYAvQCyAL4AvgC/AL0AtwC9AL8AvwC+AMAAvwDBALcAuAC3AMEAwADCAL8AwQC/AMIAwwDCAMAAwAA7AMMAdADDADsAOwB1AHQAwgDDAMQAxADDAHQAdAB1AAEAwQDFALgAuADFALsAwgDGAMEAxQDBAMYAxADGAMIAxgDHAMUAyAC7AMUAxQDHAMgAuwDIALwAQADHAMYAyADHAEAAxgDEAEAAvADIAGwAQABsAMgAbAA+ALwAPgBsAD8APwBsAEAAPwBtAD4AAgBtAD8AQABvAD8AbwBAAMQAPwBuAAIAbgA/AG8AQQACAG4AxADJAG8AdADJAMQAbwDKAG4AygBvAMkAbgBwAEEAcABuAMoAQwBBAHAAyQB0AMsAAQDLAHQAywABAMwAywDNAMkAyQDNAMoAzAAYAMsAzQDLABgAcwAYAMwAzABCAHMAGADOAM0AzgAYAHMAcgDKAM0AzQDOAHIAygByAHAAzwBzAEIAcwDPAM4AQgDQAM8AzgDPACsAKwDPANAAKwByAM4A0AAsACsAcQBwAHIAcgArAHEAcQArACwAcABxAEMALABDAHEAdwAiANEAIgB3ABcAFwDSACIA0gAXAEgASAB5ANIAeQBIACQAegAiANIA0wDSAHkA0gDTAHoAIgB6AEUARQDRACIAIwBFAHoA0QBFANQA1ABFACMA1QB6ANMAegDVACMAeQDWANMA0wDXANUA1wDTANYA1gB5ANgAJADYAHkA1gDZANcA2gDYACQA2ADbANYA2wDYANoA2QDWANsAJAB8ANoAewDaAHwAfADcAHsA2gDdANsA3QDaAHsA2wDeANkA3gDbAN0A3wB7ANwAewDfAN0A3ABKAN8A4ADdAN8A3QDgAN4AfgDfAEoA3wB+AOAASgAOAH4AfgAOAH8AfwB9AH4A4AB+AH0AfQB/AIAAfQDhAOAAgADhAH0A3gDgAOEA4QCAACUAJQDiAOEA4QDiAN4A4gAlAOMA3gDiAOQA4wDkAOIA5ADZAN4A5ADjAOUA2QDkAOYA5QDmAOQA5gDXANkA5gDlAOcA1wDmAOgA5wDoAOYA6ADVANcA6ADnAB4A1QDoAOkAHgDpAOgA6QAjANUA6QAeAIEAgQAeAEsAIwDpAOoAgQDqAOkASwDrAIEA6wBLAAwADABMAOsAgQDrAEwATABJAIEA6gCBAEkA6gDsACMASQDsAOoAIwDsANQA7ABJACYAJgDUAOwA7QDUACYA1ADtANEAJgDuAO0AeADRAO0A0QB4AHcARAB3AHgAggDtAO4A7QCCAHgA7gBHAIIAeACDAEQAgwB4AIIARgBEAIMAgwDvAEYAggCEAIMA7wCDAIQAhACCAEcAhADwAO8ARwDxAIQADQDwAIQAhADxAA0AEQCFAE0ATQBOABEA8gBNAIUATgBNAPIAhQBPAPIA8gA3AE4ANwDyAIcA8gBPAIYAhgCHAPIAhwDzADcA9AA3APMAhwCGAIoAigDzAIcA9QCGAE8ATwAVAPUAhgD1AFAAUACKAIYA9gD1ABUAFQD3APYA+ABQAPUA9QD2APgA+QD2APcA9wCJAPkA+gD4APYA9gD5APoA+wD5AIkAiQAhAPsA/AD6APkA+QD7APwA/QD7ACEA/AD7AP0AIQD+AP0AkgD9AP4A/gCRAJIA/QD/APwA/wD9AJIAkACSAJEAkgCQAP8AkQAPAJAAkAAPAAABAAEBAZAA/wCQAAEBAQEAAQIB/AD/AAMBAQEDAf8AAgGPAAEBAwEBAY8AjwACAQQBBAEFAY8AjwAFAQMBBQEEATgAAwEGAfwABgEDAQUB+gD8AAYBOAAHAQUBBQEHAQYBBgEIAfoACAEGAQcB+AD6AAgBCQEHATgABwEJAQgBOAAKAQkBCAELAfgACwEIAQkBUAD4AAsBDAEJAQoBCQEMAQsBCgENAQwBCwEOAVAADgELAQwBigBQAA4BiwAMAQ0BDAGLAA4BDQEWAIsADgEPAYoADwEOAYsAigAPARABEAHzAIoA8wAQAfQAiwARAQ8BEQGLABYAEAEPAREB9AAQARIBEQESARABEgETAfQAFgBRABEBEgERAVEAUQAWAFMAEwESAYgAUQCIABIBiABSABMBUwCNAFEAiABRAI0AjQBTAI4AjgA2AI0AjQCMAIgAUgCIAIwAjACNADYAjAAUAVIANgAVAYwAFAGMABUBFQEQABQBBgBVABYBFgGTAAYAlAAWAVUAkwAWAZQAVQAZAJQAlABUAJMAVACUABcBFwEYAVQAGQEYARcBVgAXAZQAlAAZAFYAFwEaARkBGgEXAVYAGwEZARoBGgGWABsBLQAbAZYAVgBXABoBlgAaAVcAlgAcAS0ABQAtABwBHAGVAAUAlQAcAZYAlgBYAJUAVwBYAJYAHQFWABkAVwBWAB0BGQAeAR0BWABXAJcAHQGXAFcAlwASAFgAGgAdAR4BlwAdARoAHgEfARoAEgCXAC8AGgAvAJcALwAgARIAmQAaAB8BLwAaAJkAHwEhAZkAIAEvACIBmQAiAS8AIgGYACABmQAhAS4AHACYACIBIgGaABwAmgAiAZkAIwEcAJoALgCcAJkAmQCcAJoAnAAuAJ0AmgAkASMBJAGaAJwAmwAjASQBnQAlAZwAnAAlASQBJQGdAJ4AJAEbAJsAGwAkASUBBACbABsAGwAxAAQAJQEwABsAMQAbADAAngAwACUBMAAdADEAMACeAAcABwAdADAAJgEnAVkAWQAKACYBJwEmATIAWQAnAZ8AMgCfACcBnwAoAVkAKAGfACkBKQEqASgBnwAyAKAAoAApAZ8AWgCgADIAMgCiAFoAKQGgAKEAoQCgAFoAKgEpASsBoQArASkBKwEsASoBXAAsASsBKwEtAVwALQErAaEApABcAC0BWgCjAKEALQEuAaQApAAuAS8BLwEJAKQAMAEvAS4BLgEtATABoQAwAS0BWwAwAaEAoQCjAFsAWwCjAKUApQCjAFoApQBeAFsAWgCmAKUApgBaAKIAogBgAKYAXgClAF0AXQClAKYAXQCnAF4AXwCmAGAApgBfAF0AYAAUAF8AEwCnAF0AIABfABQAXQBfACAAFAAxASAAXQBhABMAIABhAF0AqAAgADEBYQAgAKgAMQEyAagAEwBhADMBqAAzAWEAMwFiABMAYgAzAWMAYwAzAagAYwA0AGIAqgCoADIBqACqAGMAMgEzAKoAqQA0AGMAqgAzADQBNAE1AaoAYwCqADUBNQE0ATYBYwA3AakANQE3AWMAOAGpADcBNgE5ATUBNwE1ATkBOQE2AToBNwE7ATgBOQE7ATcBZAA4ATsBOgFlADkBOwE5AWUAZQA6AQsACwA1AGUAZQCrADsBOwGrAGQAqwBlADUACABkAKsANQAfAKsAqwAfAAgA"),
 "lods": [0.17420219, PackedByteArray("OQADACcAJwBmADkAOQBmADwAPABmACcAPAApADkAKQA8AGcAZwA9ACkAJwBoADwAaABnADwAaQAnAAMAaAAnAGkAPQBnACgAKAAAAD0AZwBoAGoAagAoAGcAaQBqAGgAAAAoAGsAagBrACgAawAqAAAAPgAqAGsAawBqAEAAagBpAEAAawBsAD4AbABrAEAAPgBsAD8APwBsAEAAPwBtAD4AAgBtAD8APwBuAAIAQQACAG4AbgA/AG8AQABvAD8AbgBwAEEAcABuAG8AQwBBAHAAcABxAEMALABDAHEAbwByAHAAcQBwAHIAcQArACwAcgArAHEAQgAsACsAcgBvABgAKwByABgAQAAYAG8AKwBzAEIAGABzACsAAQBCAHMAcwAYAAEAAQAYAHQAdAAYAEAAdAB1AAEAOwB1AHQAQAB2AHQAdAB2ADsAQABpAHYAdgA6ADsAdgBpAAMAAwA6AHYAdwAiAHgAIgB3ABcARAB3AHgAIgAXAEgASAB5ACIAeQBIACQAegAiAHkAJAB7AHkAJAB8AHsAfABKAHsAewB9AHkAegB5AH0AfgB7AEoAewB+AH0ASgAOAH4AfgAOAH8AfwB9AH4AfQB/AIAAfQCAACUAJQB6AH0AegAlAB4AIgB6AEUARQB4ACIAHgAjAHoAIwBFAHoAIwAeAIEAJgBFACMAeABFACYAIwCBACYAgQAeAEsAgQBJACYATABJAIEASwBMAIEATABLAAwAJgCCAHgAJgBHAIIAgwB4AIIAeACDAEQARgBEAIMAggCEAIMARgCDAIQAhACCAEcAhAANAEYARwANAIQAEQCFAE0ATQBOABEAhQBPAE0ATQA3AE4ATQBPAIYAFQCGAE8ANwBNAIcAhgCHAE0AhgAVAFAANwCHAIgAiQBQABUAiABSADcAhwCGAIoAUACKAIYAUQCIAIcAhwCKAFEAigBQAIsAUACJAIsAiwBRAIoAUgCIAIwAjAAQAFIANgAQAIwAjQCMAIgAjACNADYAiABRAI0AjgA2AI0AjQBTAI4AUwCNAFEAUQAWAFMAUQCLABYAOAAWAIsAiwCPADgAjwCLAIkAjwAPADgADwCPAJAAkQAPAJAAkgCPAIkAkgCQAI8AkACSAJEAkgCJACEAIQCRAJIABgBVAJMAlACTAFUAlABUAJMALQBUAJQAVQAZAJQABQAtAJUAlgCVAC0AlACWAC0AlgBYAJUAlAAZAFYAlgCUAFYAVwBYAJYAVgBXAJYAWABXAJcAVgCXAFcAlwASAFgAGgBWABkAlwBWABoAEgCXAC8AGgAvAJcALwCYABIAHACYAC8AmQAaABkALwAaAJkAGQAuAJkALwCaABwAmgAvAJkAmwAcAJoALgCcAJkAmQCcAJoAnAAuAJ0AnACdAJ4AmgAbAJsAGwCaAJwABACbABsAGwAxAAQAnAAwABsAMQAbADAAngAwAJwAMAAdADEAMACeAAcABwAdADAAMgCfAFkAWQAKADIAnwBcAFkAnwAyAKAAoQBcAJ8AnwCgAKEAWgCgADIAoQCgAFoAMgCiAFoAWgCjAKEAoQBbAFwAoQCjAFsApABcAFsAWwAJAKQAWwCjAKUApQCjAFoApQBeAFsApgBaAKIAWgCmAKUAogBgAKYAXgClAF0AXQClAKYAXQCnAF4AXwCmAGAApgBfAF0AYAAUAF8AEwCnAF0AIABfABQAXQBfACAAXQBhABMAIABhAF0AYQBiABMAqAAgABQAYQAgAKgAFAAzAKgAYgBhAGMAYwBhAKgAYwA0AGIAqQA0AGMAqgCoADMAqACqAGMAqgAzAAsAZACpAGMACwBlAKoAYwCqAGUACwA1AGUAYwCrAGQAZQCrAGMAqwBlADUACABkAKsANQAfAKsAqwAfAAgA"), 0.7063954, PackedByteArray("OQADACcAAwA6ACcAJwA6ADsAOQAnADwAPAApADkAKQA8AD0APQA8ACgAJwAoADwAKAAAAD0AKAAqAAAAPgAqACgAKAA/AD4APwACAD4APwAoAEAAAgA/AEAAKAAnAEAAQQACAEAAGAAnADsAQAAnABgAGAA7AAEAAQBCABgAKwBAABgAQAArAEEAKwAYAEIAQQArAEMAQgAsACsALABDACsARAAiAEUARgBEAA0ARwANAEQARABFAEcAJgBHAEUAIgBEABcAIgAXAEgASAAkACIAIgAjAEUAJgBFACMAIwAiACQAIwBJACYAIwAkAA4ADgAkAEoAJQAjAA4AIwAlAB4AIwAeAEkASQAeAEsASwBMAEkATABLAAwATQBOABEAEQBPAE0ATQA3AE4ATwA3AE0ANwBPAFAATwAVAFAAIQBQABUAOABQACEADwA4ACEAOAAWAFAANwBQAFEAUQBQABYAUQBSADcAUQAWAFMAUQAQAFIAUQBTADYAEABRADYAVAAGAFUAVQAZAFQAVAAZAFYALQBUAFYAGgBWABkAGQAuABoAVgBXAC0AVwBWABoAVwBYAC0ALQBYAAUAVwASAFgAEgBXAC8AGgAvAFcALwAcABIALwAbABwAGwAvABoABAAcABsAGwAxAAQAGgAwABsAMQAbADAALgAwABoAMAAdADEAMAAuAAcABwAdADAAWQAKADIAWQAyAFoAWQBaAFsAWwBcAFkAWwAJAFwAXQBbAFoAXQBeAFsAXwBaADIAWgBfAF0AMgBgAF8AEwBeAF0AYAAUAF8AIABfABQAXQBfACAAFAAzACAAXQBhABMAIABhAF0AYQBiABMAYgBhAGMAYwBhACAAYwA0AGIAZAA0AGMAYwAfAGQACABkAB8AIABlAGMAZQAfAGMAZQAgADMAHwBlADUAZQAzAAsACwA1AGUA"), 1.8343674, PackedByteArray("DQAiACMAIgANABcAFwAkACIAIwAiACQAIwAkAA4AJQAjAA4AJgANACMAIwAlAB4AIwAeACYAJgAeAAwAAwAnACgAKAApAAMAKQAoAAAAGAAnAAMAKAAnABgAGAADAAEAKAAqAAAAKAACACoAKwAoABgAKAArAAIAKwAYAAEAAgArACwAAQAsACsABgAZAC0ALQAZABoAGQAuABoALQASAAUALwASAC0AGgAvAC0ALwAcABIALgAwABoAMAAuAAcABwAdADAAMAAdADEALwAbABwAGwAvABoAGgAwABsAMQAbADAABAAcABsAGwAxAAQACgAyAAkAEwAJADIAMgAUABMAEwAUACAAFAAzACAAHwATACAAHwA0ABMACAA0AB8AIAA1AB8ANQAgADMANQAzAAsANgAQADcANwAVADYAFQA3ABEANgAVABYAOAAWABUAOAAVACEADwA4ACEA"), 4.331775, PackedByteArray("AQACABgAAAAYAAIAGAADAAEAAAADABgABgAZAAUABQAZABoAGgASAAUAGQAHABoAGwASABoAGgAHABsAEgAbABwABAAcABsABAAbAAcABwAdAAQAFwAeAAwAHgAXAA4ADAANABcAHwATACAACAATAB8AIAALAB8AFAALACAAEwAUACAACgAUABMAEwAJAAoAFQAQABEAEAAVABYADwAWABUADwAVACEA"), 6.497663, PackedByteArray("AAABAAIAAAADAAEABgASAAUABAASAAYABgAHAAQACAATABQAFAALAAgACgAUABMAEwAJAAoAFQAQABEAEAAVABYADwAWABUADAANABcADAAXAA4A"), 9.746494, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADwAQABEA")],
-"material": SubResource("StandardMaterial3D_yarnt"),
+"material": SubResource("StandardMaterial3D_tct2l"),
 "name": "Spike",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -210,17 +215,17 @@ next_pass = SubResource("ShaderMaterial_6cvb5")
 [sub_resource type="BoxMesh" id="BoxMesh_hjgwc"]
 material = SubResource("StandardMaterial3D_qssnw")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_uniyn"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_k7oxe"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_axbg7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d52q6"]
 resource_local_to_scene = true
 transparency = 1
-albedo_texture = SubResource("ViewportTexture_uniyn")
+albedo_texture = SubResource("ViewportTexture_k7oxe")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_kvsxp"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_k3qo1"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_axbg7")
+material = SubResource("StandardMaterial3D_d52q6")
 
 [sub_resource type="BoxMesh" id="BoxMesh_al6tu"]
 lightmap_size_hint = Vector2i(22, 29)
@@ -250,7 +255,7 @@ highlightMeshNode = NodePath("../Spike_Low/Spike1")
 [node name="Spike_Low" parent="BasePickupObject" unique_id=806078658 instance=ExtResource("2_6cvb5")]
 
 [node name="Spike1" parent="BasePickupObject/Spike_Low" index="0" unique_id=45440370]
-mesh = SubResource("ArrayMesh_ajqig")
+mesh = SubResource("ArrayMesh_aukly")
 
 [node name="RailSpikePickup" parent="." unique_id=366784053 instance=ExtResource("7_lh3q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39878276, 0.6255653, -1.5194871)
@@ -293,11 +298,16 @@ highlightMeshNode = NodePath("..")
 shape = SubResource("ConcavePolygonShape3D_42c5h")
 
 [node name="ObjectSpawner" parent="." unique_id=698880693 instance=ExtResource("10_f4sij")]
-transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -0.5455308, 1.6672915, -0.29490507)
+transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -1.2755969, 0.85874856, -0.92920625)
 sceneToSpawn = ExtResource("7_lh3q3")
 
-[node name="StaticInteractable" parent="." unique_id=1751873240 instance=ExtResource("10_hvbg3")]
-transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -0.53750193, 0.54914236, -0.80777335)
+[node name="ObjectSpawner2" parent="." unique_id=1731984657 instance=ExtResource("10_f4sij")]
+transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -0.5644164, 1.6672918, -0.46724594)
+sceneToSpawn = ExtResource("11_uniyn")
+
+[node name="ObjectSpawner3" parent="." unique_id=1707056533 instance=ExtResource("10_f4sij")]
+transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -0.5655054, 1.6672916, 0.116666704)
+sceneToSpawn = ExtResource("12_axbg7")
 
 [node name="TestHighlightObject4" type="MeshInstance3D" parent="." unique_id=1903353188]
 transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -3.8953118, 0.5414758, 0.63152754)
@@ -336,12 +346,12 @@ highlightMeshNode = NodePath("..")
 shape = SubResource("ConcavePolygonShape3D_42c5h")
 
 [node name="XrController" parent="." unique_id=1912324114 instance=ExtResource("3_bm73g")]
-transform = Transform3D(3.059797e-07, 0, 1, 0, 1, 0, -1, 0, 3.059797e-07, -1.0890188, 0, -0.28029597)
+transform = Transform3D(-3.934025e-07, 0, -1, 0, 1, 0, 1, 0, -3.934025e-07, -1.2541425, 0, -0.07580173)
 
 [node name="TextBillboard" parent="." unique_id=521224117 instance=ExtResource("2_42c5h")]
 transform = Transform3D(1.3454365e-07, -1.026, 2.8660285e-15, 4.4847884e-08, 1.960363e-15, -0.75, 1.026, 1.3454365e-07, 3.2783543e-08, -0.1376524, 0.84375596, 0.13823164)
 visible = false
-mesh = SubResource("PlaneMesh_kvsxp")
+mesh = SubResource("PlaneMesh_k3qo1")
 title = "title"
 paragraphs = PackedStringArray("A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. ", "A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. A huge amount of text is now being displayed in this area. ")
 
@@ -359,22 +369,48 @@ mesh = SubResource("BoxMesh_al6tu")
 shape = SubResource("ConcavePolygonShape3D_tksun")
 
 [node name="Table2" type="MeshInstance3D" parent="StaticBody3D2" unique_id=162602322]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8921852, 0.3840208, -1.4679513)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4783136, 0.3840208, -0.8713701)
 mesh = SubResource("BoxMesh_al6tu")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D2" unique_id=591992645]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8921852, 0, -1.4679513)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4783136, 0, -0.8713701)
 shape = SubResource("ConcavePolygonShape3D_lh3q3")
 
 [node name="Table3" type="MeshInstance3D" parent="StaticBody3D2" unique_id=187132648]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.89975095, 0.40216064, 1.4805515)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4864885, 0.40216064, 0.8681476)
 mesh = SubResource("BoxMesh_al6tu")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D2" unique_id=74842703]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.89975095, 0, 1.4805515)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4864885, 0, 0.8681476)
 shape = SubResource("ConcavePolygonShape3D_6cvb5")
 
-[connection signal="ObjectInteractedWith" from="StaticInteractable" to="ObjectSpawner" method="SpawnObject"]
+[node name="DowneyPaintingInteractable" parent="." unique_id=1526925708 instance=ExtResource("15_ajqig")]
+transform = Transform3D(-8.917123e-09, 0, -0.229, 0, 0.2, 0, 0.204, 0, -1.0009908e-08, -0.3598932, 0.36494446, -0.50557774)
+
+[node name="JamesPaintingInteractable" parent="." unique_id=216555899 instance=ExtResource("16_uniyn")]
+transform = Transform3D(-8.917123e-09, 0, -0.229, 0, 0.2, 0, 0.204, 0, -1.0009908e-08, -0.4442618, 0.36494446, 0.19663069)
+
+[node name="NootPaintingInteractable" parent="." unique_id=1751873240 instance=ExtResource("17_axbg7")]
+transform = Transform3D(0.14424978, 0, -0.16192745, 0, 0.2, 0, 0.14424978, 0, 0.16192745, -0.6297142, 0.36494443, -1.0545402)
+
+[node name="GramophoneInteractable" parent="." unique_id=1252667819 instance=ExtResource("18_uniyn")]
+transform = Transform3D(-0.14424978, 0, -0.16192745, 0, 0.2, 0, 0.14424978, 0, -0.16192745, -1.0111804, 0.3649441, 0.54229575)
+
+[node name="PaperPickup" parent="." unique_id=1417777960 instance=ExtResource("12_axbg7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6824768, -0.56889987, -2.366356)
+
+[node name="RailSpikePickup2" parent="." unique_id=806214169 instance=ExtResource("7_lh3q3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3081037, -0.54194003, -2.6729543)
+
+[node name="RockPickup" parent="." unique_id=513082914 instance=ExtResource("11_uniyn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7110531, -0.84471315, -2.2437506)
+
+[connection signal="ObjectInteractedWith" from="DowneyPaintingInteractable" to="ObjectSpawner2" method="SpawnObject"]
+[connection signal="ObjectInteractedWith" from="JamesPaintingInteractable" to="ObjectSpawner3" method="SpawnObject"]
+[connection signal="ObjectInteractedWith" from="NootPaintingInteractable" to="ObjectSpawner" method="SpawnObject"]
+[connection signal="ready" from="PaperPickup" to="PaperPickup" method="queue_free"]
+[connection signal="ready" from="RailSpikePickup2" to="RailSpikePickup2" method="queue_free"]
+[connection signal="ready" from="RockPickup" to="RockPickup" method="queue_free"]
 
 [editable path="BasePickupObject"]
 [editable path="BasePickupObject/Spike_Low"]

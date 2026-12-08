@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://co50132ixf01s" path="res://materials/frameTextures/textures/Painting_low_Mat02_Roughness.1001.png" id="6_eq4f7"]
 [ext_resource type="Texture2D" uid="uid://bf1xbvqgcc8u2" path="res://materials/frameTextures/textures/Painting_low_Mat01_BaseColor.1001.png" id="7_dwrjr"]
 [ext_resource type="Texture2D" uid="uid://b288h6v0ohqg0" path="res://materials/frameTextures/textures/Painting_low_Mat01_Metallic.1001.png" id="8_uhdyp"]
-[ext_resource type="Material" uid="uid://b37dg1agsyl30" path="res://shaders/HighlightShader.tres" id="9_os6ma"]
 [ext_resource type="Texture2D" uid="uid://cihaj06aw4ftk" path="res://materials/frameTextures/textures/Painting_low_Mat01_Normal.1001.png" id="10_3ttjt"]
 [ext_resource type="Texture2D" uid="uid://dvlt6m4giyniq" path="res://materials/frameTextures/textures/Painting_low_Mat01_Roughness.1001.png" id="11_xxsnm"]
 [ext_resource type="Texture2D" uid="uid://ddbvw57qd3r6k" path="res://materials/frameTextures/textures/James/Painting_low_Painting_BaseColor.1001.png" id="12_eu3nv"]
@@ -29,9 +28,35 @@ roughness_texture = ExtResource("6_eq4f7")
 normal_enabled = true
 normal_texture = ExtResource("5_cvjhm")
 
+[sub_resource type="Shader" id="Shader_wvuen"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_front, unshaded;
+
+uniform vec4 color : source_color = vec4(1,0,0,1);
+uniform float size : hint_range(1.0, 1.5, 0.01) = 1.00;
+
+void vertex() {
+	VERTEX *= size;
+}
+
+void fragment() {
+	ALBEDO = color.rgb;
+	ALPHA = color.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p53y5"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_wvuen")
+shader_parameter/color = Color(0.22352941, 0.41960785, 1, 1)
+shader_parameter/size = 1.0
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ctpk"]
+resource_local_to_scene = true
 resource_name = "Mat01"
-next_pass = ExtResource("9_os6ma")
+next_pass = SubResource("ShaderMaterial_p53y5")
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("7_dwrjr")
 metallic = 1.0
@@ -148,7 +173,8 @@ script = ExtResource("1_e0j3w")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.5511017, 1.8376552, 0)
 collision_layer = 2
 script = ExtResource("2_0vgcy")
-highlightMeshNode = NodePath("..")
+highlightMeshNode = NodePath("../Painting_low/Painting1v2")
+outlineStrength = 1.02
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HighlightVolume" unique_id=894472903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028213516, 1.6280212, 0)

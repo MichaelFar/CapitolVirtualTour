@@ -8,6 +8,7 @@ public partial class StaticInteract : MeshInstance3D, IInteractable
 	[Signal]
 	public delegate void ObjectInteractedWithEventHandler();
 	private XRController3D hand;
+	private HoverChecker hoverCheck;
 
 	private bool isHovering = false;
 	public override void _Ready()
@@ -19,18 +20,29 @@ public partial class StaticInteract : MeshInstance3D, IInteractable
 	{
 		if(hand != null)
 		{
-			if(!hand.IsButtonPressed("trigger_click") && isHovering)
+			if(!hoverCheck.GetIsHolding())
 			{
+				if(!hand.IsButtonPressed("trigger_click") && isHovering)
+				{
 
-				hand = null;
-				EmitSignal(SignalName.ObjectInteractedWith);
+					hand = null;
+					GD.Print("Interacted with " + (this as Node).Name);
+					EmitSignal(SignalName.ObjectInteractedWith);
+				}
 			}
+			
 		}
 	}
 
     public void OnInteract(Node3D reparent_object, Node interaction_source)
     {
-        hand = (interaction_source as HoverChecker).hand;
+		hoverCheck = interaction_source as HoverChecker;
+		if(!hoverCheck.GetIsHolding())
+		{
+			hand = hoverCheck.hand;
+		}
+        	
+		
     }
 
     public bool CanInteract()

@@ -17,6 +17,8 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 	public delegate void ShapeCastReleasedEventHandler();
 	[Signal]
 	public delegate void OffHoveredEventHandler();
+	[Export]
+	public float outlineStrength = 1.08f;
 	public bool isHoldingObject = false;
 	private bool canHover = true;
 	public override void _Ready()
@@ -46,23 +48,22 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
     {
         if(highlightShader != null)
 		{
-			highlightShader.SetShaderParameter("size", 1.08);
+			highlightShader.SetShaderParameter("size", outlineStrength);
+		}
+		
 			/*
 			GD.Print(highlightShader.GetShaderParameter("size") + " is the value of size parameter");
 			GD.Print("Shader is not null!");
 			GD.Print(highlightShader);
 			GD.Print(highlightShader.ResourceName);
 			*/
-			foreach(ShaderMaterial i in highlightShaders)
-			{
-				i.SetShaderParameter("size", 1.08);
-			}
-			EmitSignal(SignalName.ShapeCastHovering, shape_hovering);
-		}
-		else
+		foreach(ShaderMaterial i in highlightShaders)
 		{
-			GD.Print("Hover shader is null!");
+			
+			i.SetShaderParameter("size", outlineStrength);
 		}
+			EmitSignal(SignalName.ShapeCastHovering, shape_hovering);
+		
     }
 
     public void OffHover()
@@ -74,8 +75,13 @@ public partial class HoverVolume : Area3D, IHover, IInteractable
 			{
 				i.SetShaderParameter("size", 1.00);
 			}
-			EmitSignal(SignalName.OffHovered);
+			
 		}
+		foreach(ShaderMaterial i in highlightShaders)
+		{
+			i.SetShaderParameter("size", 1.00);
+		}
+		EmitSignal(SignalName.OffHovered);
 	}
 
 	public void SetCanHover(bool new_value)
