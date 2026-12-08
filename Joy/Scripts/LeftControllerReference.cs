@@ -9,7 +9,6 @@ public partial class LeftControllerReference : Marker3D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		controller = GetNode("XROrigin3D/LeftHand") as XRController3D;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
