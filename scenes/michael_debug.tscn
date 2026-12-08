@@ -257,9 +257,6 @@ highlightMeshNode = NodePath("../Spike_Low/Spike1")
 [node name="Spike1" parent="BasePickupObject/Spike_Low" index="0" unique_id=45440370]
 mesh = SubResource("ArrayMesh_aukly")
 
-[node name="RailSpikePickup" parent="." unique_id=366784053 instance=ExtResource("7_lh3q3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39878276, 0.6255653, -1.5194871)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=374733017]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
@@ -346,7 +343,7 @@ highlightMeshNode = NodePath("..")
 shape = SubResource("ConcavePolygonShape3D_42c5h")
 
 [node name="XrController" parent="." unique_id=1912324114 instance=ExtResource("3_bm73g")]
-transform = Transform3D(-3.934025e-07, 0, -1, 0, 1, 0, 1, 0, -3.934025e-07, -1.2541425, 0, -0.07580173)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2541425, -0.8837745, -0.2695405)
 
 [node name="TextBillboard" parent="." unique_id=521224117 instance=ExtResource("2_42c5h")]
 transform = Transform3D(1.3454365e-07, -1.026, 2.8660285e-15, 4.4847884e-08, 1.960363e-15, -0.75, 1.026, 1.3454365e-07, 3.2783543e-08, -0.1376524, 0.84375596, 0.13823164)
@@ -396,21 +393,9 @@ transform = Transform3D(0.14424978, 0, -0.16192745, 0, 0.2, 0, 0.14424978, 0, 0.
 [node name="GramophoneInteractable" parent="." unique_id=1252667819 instance=ExtResource("18_uniyn")]
 transform = Transform3D(-0.14424978, 0, -0.16192745, 0, 0.2, 0, 0.14424978, 0, -0.16192745, -1.0111804, 0.3649441, 0.54229575)
 
-[node name="PaperPickup" parent="." unique_id=1417777960 instance=ExtResource("12_axbg7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6824768, -0.56889987, -2.366356)
-
-[node name="RailSpikePickup2" parent="." unique_id=806214169 instance=ExtResource("7_lh3q3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3081037, -0.54194003, -2.6729543)
-
-[node name="RockPickup" parent="." unique_id=513082914 instance=ExtResource("11_uniyn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7110531, -0.84471315, -2.2437506)
-
 [connection signal="ObjectInteractedWith" from="DowneyPaintingInteractable" to="ObjectSpawner2" method="SpawnObject"]
 [connection signal="ObjectInteractedWith" from="JamesPaintingInteractable" to="ObjectSpawner3" method="SpawnObject"]
 [connection signal="ObjectInteractedWith" from="NootPaintingInteractable" to="ObjectSpawner" method="SpawnObject"]
-[connection signal="ready" from="PaperPickup" to="PaperPickup" method="queue_free"]
-[connection signal="ready" from="RailSpikePickup2" to="RailSpikePickup2" method="queue_free"]
-[connection signal="ready" from="RockPickup" to="RockPickup" method="queue_free"]
 
 [editable path="BasePickupObject"]
 [editable path="BasePickupObject/Spike_Low"]
