@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4a4kh1l8t8b"]
 
-[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://scripts/TextObject.cs" id="1_sadrr"]
+[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://Joy/Scripts/TextObject.cs" id="1_sadrr"]
 [ext_resource type="Script" uid="uid://dayowdewkn7ik" path="res://scripts/HoverVolume.cs" id="2_udpou"]
 
 [sub_resource type="Shader" id="Shader_42c5h"]

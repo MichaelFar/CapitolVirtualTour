@@ -4,12 +4,12 @@ using System.Collections;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-public partial class TextBillboard : Node, IInteract
+public partial class TextBillboard : Node
 {
 	private PackedScene paragraphScene = GD.Load<PackedScene>("res://Joy/Scenes/paragraph.tscn");
 
 	[Export]
-	XRController3D leftController;
+	public XRController3D leftController;
 
 	[Export]
 	public string title;
@@ -48,7 +48,8 @@ public partial class TextBillboard : Node, IInteract
 
 	private void DoReady()
 	{
-		opened = false;
+		opened = true;
+		delay = false;
 
 		headerLabel.Text = title;
 
@@ -80,8 +81,14 @@ public partial class TextBillboard : Node, IInteract
 	}
 
 	public void PutAway(){
-	
+		
 	}
+
+	private void StartDelay()
+    {
+        delay = true;
+        timer.Start();
+    }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
@@ -97,6 +104,7 @@ public partial class TextBillboard : Node, IInteract
 				opened = true;
 			}
 		}
+		
 
 		if(opened){
 			if(leftController.IsButtonPressed("primary")){
@@ -105,33 +113,9 @@ public partial class TextBillboard : Node, IInteract
 		}
 
 	}
-
-    private void StartDelay()
-    {
-        delay = true;
-        timer.Start();
-    }
+	
 
 	private void _on_timer_timeout(){
 		delay = false;
 	}
-    public bool CanInteract()
-    {
-        return true;
-    }
-
-    public void SetCanInteract(bool new_value)
-    {
-    }
-
-    public void OnRelease()
-    {
-         scroll.ScrollVertical = 0;
-    }
-
-    public void OnInteract(Node3D reparent_object, Node interaction_source)
-    {
-        scroll.ScrollVertical += 1;
-    }
-
 }

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://6re0pt737gpr" path="res://Joy/Scenes/text_billboard.tscn" id="2_ywxx3"]
 [ext_resource type="Script" uid="uid://cgb4rlo0gikmg" path="res://scripts/HandVisualController.cs" id="3_u4pi3"]
 [ext_resource type="ArrayMesh" uid="uid://bqxnfbv16mute" path="res://models/HandMeshResource.tres" id="4_ty6sn"]
-[ext_resource type="Script" uid="uid://c2temrr2yy5i3" path="res://scenes/LeftHandRef.cs" id="6_5wemm"]
+[ext_resource type="Script" uid="uid://c2temrr2yy5i3" path="res://Joy/Scripts/LeftHandRef.cs" id="6_5wemm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_al6tu"]
 size = Vector3(0.1, 0.1, 1)
@@ -498,16 +498,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.092401594, 0, 0)
 [node name="TextBillboard" parent="XROrigin3D/LeftHand/ItemPickupParent" unique_id=800540322 node_paths=PackedStringArray("leftController") instance=ExtResource("2_ywxx3")]
 transform = Transform3D(-4.371139e-08, 0, -0.18827546, 0, 0.2539002, 0, 0.99999994, 0, -8.229781e-09, 0, 0, 0)
 leftController = NodePath("../..")
+title = "Title"
 paragraphs = PackedStringArray("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "This is a different section", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.")
 subheading = PackedInt32Array(0, 1, 0, 0, 1, 0, 0, 0)
 
-[node name="HighlightShapeCast2" type="ShapeCast3D" parent="XROrigin3D/LeftHand" unique_id=333696289 node_paths=PackedStringArray("pickupParent", "hand", "objectToFollow")]
+[node name="HighlightShapeCast2" type="ShapeCast3D" parent="XROrigin3D/LeftHand" unique_id=333696289 node_paths=PackedStringArray("pickupParent", "hand", "handMesh", "objectToFollow")]
 shape = SubResource("BoxShape3D_bwg4x")
 collision_mask = 2
 collide_with_areas = true
 script = ExtResource("2_bwg4x")
 pickupParent = NodePath("../ItemPickupParent")
 hand = NodePath("..")
+handMesh = NodePath("../Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/Do_HandRigged_22/GLTF_created_0/Skeleton3D/Object_7")
 objectToFollow = NodePath("../MeshInstance3D")
 
 [node name="Sketchfab_Scene" type="Node3D" parent="XROrigin3D/LeftHand" unique_id=387446990]
@@ -708,13 +710,14 @@ mesh = SubResource("BoxMesh_al6tu")
 script = ExtResource("6_5wemm")
 textRef = NodePath("../../LeftHand/ItemPickupParent/TextBillboard")
 
-[node name="HighlightShapeCast" type="ShapeCast3D" parent="XROrigin3D/RightHand" unique_id=242249355 node_paths=PackedStringArray("pickupParent", "hand", "objectToFollow")]
+[node name="HighlightShapeCast" type="ShapeCast3D" parent="XROrigin3D/RightHand" unique_id=242249355 node_paths=PackedStringArray("pickupParent", "hand", "handMesh", "objectToFollow")]
 shape = SubResource("BoxShape3D_bwg4x")
 collision_mask = 3
 collide_with_areas = true
 script = ExtResource("2_bwg4x")
 pickupParent = NodePath("../ItemPickupParent")
 hand = NodePath("..")
+handMesh = NodePath("../Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/Do_HandRigged_22/GLTF_created_0/Skeleton3D/Object_7")
 objectToFollow = NodePath("../MeshInstance3D")
 
 [node name="Sketchfab_Scene" type="Node3D" parent="XROrigin3D/RightHand" unique_id=1105039077]
