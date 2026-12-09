@@ -1,0 +1,311 @@
+[gd_scene format=3 uid="uid://pbv376i337rj"]
+
+[ext_resource type="Material" uid="uid://dncpmixxwoldn" path="res://materials/plank_flooring_04_2k/floor_mat.tres" id="1_ukccf"]
+[ext_resource type="PackedScene" uid="uid://da2r63qu5s3xj" path="res://scenes/object_spawner.tscn" id="2_6tav3"]
+[ext_resource type="PackedScene" uid="uid://chhg4x1bpw081" path="res://scenes/rail_spike_object.tscn" id="3_v7daf"]
+[ext_resource type="PackedScene" uid="uid://c6ukvwbwlg4iw" path="res://scenes/RockPickupItem.tscn" id="4_fhu2n"]
+[ext_resource type="PackedScene" uid="uid://bp2r23nku0l70" path="res://scenes/paper_pickup_object.tscn" id="5_e7052"]
+[ext_resource type="PackedScene" uid="uid://bq0eevv51q703" path="res://scenes/XRController.tscn" id="6_i3bdr"]
+[ext_resource type="Material" uid="uid://cgwg61vrm0li2" path="res://materials/wood_table_001_2k/DeskWoodMat.tres" id="7_4p2uy"]
+[ext_resource type="PackedScene" uid="uid://dncb5cpl8mauo" path="res://scenes/downey_painting_interactable.tscn" id="8_88a02"]
+[ext_resource type="PackedScene" uid="uid://fdf70exml02k" path="res://scenes/JamesPaintingInteractable.tscn" id="9_j1yt6"]
+[ext_resource type="PackedScene" uid="uid://jhk4ugvuwsja" path="res://scenes/NootPaintingInteractable.tscn" id="10_h1eqo"]
+[ext_resource type="PackedScene" uid="uid://djyxgms0i0vmw" path="res://scenes/gramophone_interactable.tscn" id="11_17a5t"]
+[ext_resource type="Script" uid="uid://mbr6d8ddgfix" path="res://scripts/NarrationSequenceManager.cs" id="12_0m2sg"]
+[ext_resource type="AudioStream" uid="uid://ydus4p2n2khk" path="res://audio/Final Script.mp3" id="13_dmhjf"]
+[ext_resource type="AudioStream" uid="uid://wbq2liofq5eo" path="res://audio/New York Military Band and the American Quartet - Patriotic songs of America.mp3" id="14_0ik5s"]
+[ext_resource type="Script" uid="uid://ffuy3xeogxl8" path="res://scripts/CaptionController.cs" id="15_hib51"]
+[ext_resource type="FontFile" uid="uid://dsd4ev6vashv2" path="res://Joy/Fonts/RedditSansCondensed-VariableFont_wght.ttf" id="16_nf1qc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r5aeh"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.2, 0.4, 0.13333334, 1)
+ground_horizon_color = Color(0.101960786, 0.3647059, 0.67058825, 1)
+
+[sub_resource type="Sky" id="Sky_ncmou"]
+sky_material = SubResource("ProceduralSkyMaterial_r5aeh")
+
+[sub_resource type="Environment" id="Environment_bm73g"]
+background_mode = 2
+sky = SubResource("Sky_ncmou")
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.3161
+adjustment_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wd65j"]
+material = ExtResource("1_ukccf")
+size = Vector2(40, 40)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_al6tu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_al6tu"]
+lightmap_size_hint = Vector2i(22, 29)
+material = ExtResource("7_4p2uy")
+size = Vector3(0.58447266, 0.19567871, 2.3679614)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tksun"]
+data = PackedVector3Array(-0.2922, 0.5, 1.184, 0.2922, 0.5, 1.184, -0.2922, -0.5, 1.184, 0.2922, 0.5, 1.184, 0.2922, -0.5, 1.184, -0.2922, -0.5, 1.184, 0.2922, 0.5, -1.184, -0.2922, 0.5, -1.184, 0.2922, -0.5, -1.184, -0.2922, 0.5, -1.184, -0.2922, -0.5, -1.184, 0.2922, -0.5, -1.184, 0.2922, 0.5, 1.184, 0.2922, 0.5, -1.184, 0.2922, -0.5, 1.184, 0.2922, 0.5, -1.184, 0.2922, -0.5, -1.184, 0.2922, -0.5, 1.184, -0.2922, 0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, -0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, -0.5, 1.184, -0.2922, -0.5, -1.184, 0.2922, 0.5, 1.184, -0.2922, 0.5, 1.184, 0.2922, 0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, 0.5, -1.184, 0.2922, 0.5, -1.184, -0.2922, -0.5, 1.184, 0.2922, -0.5, 1.184, -0.2922, -0.5, -1.184, 0.2922, -0.5, 1.184, 0.2922, -0.5, -1.184, -0.2922, -0.5, -1.184)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lh3q3"]
+data = PackedVector3Array(-0.2922, 0.5, 1.184, 0.2922, 0.5, 1.184, -0.2922, -0.5, 1.184, 0.2922, 0.5, 1.184, 0.2922, -0.5, 1.184, -0.2922, -0.5, 1.184, 0.2922, 0.5, -1.184, -0.2922, 0.5, -1.184, 0.2922, -0.5, -1.184, -0.2922, 0.5, -1.184, -0.2922, -0.5, -1.184, 0.2922, -0.5, -1.184, 0.2922, 0.5, 1.184, 0.2922, 0.5, -1.184, 0.2922, -0.5, 1.184, 0.2922, 0.5, -1.184, 0.2922, -0.5, -1.184, 0.2922, -0.5, 1.184, -0.2922, 0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, -0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, -0.5, 1.184, -0.2922, -0.5, -1.184, 0.2922, 0.5, 1.184, -0.2922, 0.5, 1.184, 0.2922, 0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, 0.5, -1.184, 0.2922, 0.5, -1.184, -0.2922, -0.5, 1.184, 0.2922, -0.5, 1.184, -0.2922, -0.5, -1.184, 0.2922, -0.5, 1.184, 0.2922, -0.5, -1.184, -0.2922, -0.5, -1.184)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6cvb5"]
+data = PackedVector3Array(-0.2922, 0.5, 1.184, 0.2922, 0.5, 1.184, -0.2922, -0.5, 1.184, 0.2922, 0.5, 1.184, 0.2922, -0.5, 1.184, -0.2922, -0.5, 1.184, 0.2922, 0.5, -1.184, -0.2922, 0.5, -1.184, 0.2922, -0.5, -1.184, -0.2922, 0.5, -1.184, -0.2922, -0.5, -1.184, 0.2922, -0.5, -1.184, 0.2922, 0.5, 1.184, 0.2922, 0.5, -1.184, 0.2922, -0.5, 1.184, 0.2922, 0.5, -1.184, 0.2922, -0.5, -1.184, 0.2922, -0.5, 1.184, -0.2922, 0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, -0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, -0.5, 1.184, -0.2922, -0.5, -1.184, 0.2922, 0.5, 1.184, -0.2922, 0.5, 1.184, 0.2922, 0.5, -1.184, -0.2922, 0.5, 1.184, -0.2922, 0.5, -1.184, 0.2922, 0.5, -1.184, -0.2922, -0.5, 1.184, 0.2922, -0.5, 1.184, -0.2922, -0.5, -1.184, 0.2922, -0.5, 1.184, 0.2922, -0.5, -1.184, -0.2922, -0.5, -1.184)
+
+[sub_resource type="Animation" id="Animation_aukly"]
+resource_name = "narration"
+length = 378.51
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"PlayAudio"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RockSpawner")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"SpawnObject"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../SpikeSpawner")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(53),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"SpawnObject"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../PaperSpawner")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(136),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"SpawnObject"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../RotationObject/CaptionObject")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(9, 17, 34, 43, 51, 58, 73, 85, 98, 112, 134, 140, 150, 170, 181, 201),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}, {
+"args": [],
+"method": &"NextCaption"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k7oxe"]
+_data = {
+&"narration": SubResource("Animation_aukly")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yarnt"]
+viewport_path = NodePath("RotationObject/CaptionObject/SubViewport")
+
+[sub_resource type="LabelSettings" id="LabelSettings_kvsxp"]
+font = ExtResource("16_nf1qc")
+font_size = 64
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MichaelDebug" type="Node3D" unique_id=2004663829]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=374733017]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2057557122]
+environment = SubResource("Environment_bm73g")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="WorldEnvironment" unique_id=995225068]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.653151, 3.362, -0.3097992)
+light_color = Color(1, 1, 0.92941177, 1)
+light_energy = 2.105
+light_indirect_energy = 0.0
+light_specular = 4.658
+shadow_enabled = true
+spot_attenuation = -0.84
+spot_angle = 31.63
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=50697491]
+mesh = SubResource("PlaneMesh_wd65j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1557351678]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1299692092]
+shape = SubResource("WorldBoundaryShape3D_al6tu")
+
+[node name="SpikeSpawner" parent="." unique_id=698880693 instance=ExtResource("2_6tav3")]
+transform = Transform3D(0.14424978, 0, -0.16192745, 0, 0.2, 0, 0.14424978, 0, 0.16192745, -0.58392316, 0.4876591, 0.16124062)
+sceneToSpawn = ExtResource("3_v7daf")
+
+[node name="RockSpawner" parent="." unique_id=1731984657 instance=ExtResource("2_6tav3")]
+transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, -0.5644164, 0.5536811, -0.5909908)
+sceneToSpawn = ExtResource("4_fhu2n")
+
+[node name="PaperSpawner" parent="." unique_id=1707056533 instance=ExtResource("2_6tav3")]
+transform = Transform3D(0.17666918, 0, 0.1145, 0, 0.2, 0, -0.102, 0, 0.19831982, -0.8284352, 0.5798852, -1.0052336)
+sceneToSpawn = ExtResource("5_e7052")
+
+[node name="XrController" parent="." unique_id=1912324114 instance=ExtResource("6_i3bdr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2541425, 0.00054997206, -0.60845613)
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=467343002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37284803, -0.13505566, -0.24005985)
+collision_layer = 2
+collision_mask = 2
+input_ray_pickable = false
+
+[node name="Table" type="MeshInstance3D" parent="StaticBody3D2" unique_id=889905684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3840208, 0)
+mesh = SubResource("BoxMesh_al6tu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=585354252]
+shape = SubResource("ConcavePolygonShape3D_tksun")
+
+[node name="Table2" type="MeshInstance3D" parent="StaticBody3D2" unique_id=162602322]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4783136, 0.3840208, -0.8713701)
+mesh = SubResource("BoxMesh_al6tu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D2" unique_id=591992645]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4783136, 0, -0.8713701)
+shape = SubResource("ConcavePolygonShape3D_lh3q3")
+
+[node name="Table3" type="MeshInstance3D" parent="StaticBody3D2" unique_id=187132648]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4864885, 0.40216064, 0.8681476)
+mesh = SubResource("BoxMesh_al6tu")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D2" unique_id=74842703]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4864885, 0, 0.8681476)
+shape = SubResource("ConcavePolygonShape3D_6cvb5")
+
+[node name="DowneyPaintingInteractable" parent="." unique_id=1526925708 instance=ExtResource("8_88a02")]
+transform = Transform3D(-8.917123e-09, 0, -0.229, 0, 0.2, 0, 0.204, 0, -1.0009908e-08, -0.31475115, 0.36494446, -0.41750574)
+
+[node name="JamesPaintingInteractable" parent="." unique_id=216555899 instance=ExtResource("9_j1yt6")]
+transform = Transform3D(0.10199999, 0, -0.19831982, 0, 0.2, 0, 0.17666918, 0, 0.11449999, -0.52036154, 0.36494446, -1.1375669)
+
+[node name="NootPaintingInteractable" parent="." unique_id=1751873240 instance=ExtResource("10_h1eqo")]
+transform = Transform3D(-0.14424978, 0, -0.16192745, 0, 0.19999999, 0, 0.14424978, 0, -0.16192745, -0.47509754, 0.3649445, 0.38289154)
+
+[node name="GramophoneInteractable" parent="." unique_id=1252667819 instance=ExtResource("11_17a5t")]
+transform = Transform3D(-0.14424978, 0, -0.16192745, 0, 0.2, 0, 0.14424978, 0, -0.16192745, -1.0111804, 0.3649441, 0.54229575)
+
+[node name="NarrationSequenceManager" type="Node3D" parent="." unique_id=617232512 node_paths=PackedStringArray("animationPlayer", "audioPlayer", "musicLoop")]
+script = ExtResource("12_0m2sg")
+animationPlayer = NodePath("AnimationPlayer")
+audioPlayer = NodePath("FinalScript")
+musicLoop = NodePath("NewYorkMilitaryBandAndTheAmericanQuartetPatrioticSongsOfAmerica")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NarrationSequenceManager" unique_id=1939031812]
+libraries/ = SubResource("AnimationLibrary_k7oxe")
+
+[node name="FinalScript" type="AudioStreamPlayer3D" parent="NarrationSequenceManager" unique_id=905309154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.61817, 1.0942475, -0.4164483)
+stream = ExtResource("13_dmhjf")
+
+[node name="NewYorkMilitaryBandAndTheAmericanQuartetPatrioticSongsOfAmerica" type="AudioStreamPlayer" parent="NarrationSequenceManager" unique_id=551429599]
+stream = ExtResource("14_0ik5s")
+
+[node name="RotationObject" type="Node3D" parent="." unique_id=512614720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.047658, 0.94439256, 0.5865779)
+
+[node name="CaptionObject" type="Sprite3D" parent="RotationObject" unique_id=1336659649 node_paths=PackedStringArray("captionLabel")]
+transform = Transform3D(-3.2261962e-09, -0.05, -0.08660254, -1.8626454e-09, 0.08660254, -0.05, 0.1, 0, -3.7252907e-09, 0.56528246, 0.63468146, -0.96378267)
+texture = SubResource("ViewportTexture_yarnt")
+script = ExtResource("15_hib51")
+captionLines = PackedStringArray("Sacramento, 1860. Beneath your feet, the work begins on the building that will one day house the government of the Californian state.", "Before you stands a block of granite, the cornerstone of the Capitol, a project that would take fourteen years to finish.", "Governor John G. Downey is in office as construction begins. He vetoes the controversial Bulkhead Bill, which would have given private industry monopoly-like control of San Francisco\'s waterfront. And as the Civil War begins, California\'s government commits itself to the Union.", "Beyond these walls, the world is shrinking. The Pony Express arrives. So does the first transcontinental telegraph.", "In 1869, as the people\'s business moved into the unfinished Capitol, another construction story reached its climax.", "On your right is the final railroad spike used to connect California to the US.", "On May 10, at Promontory Summit, Central Pacific Railroad president and former governor Leland Stanford drove the ceremonial last spike into the tracks. Connecting California to the rest of the United States.", "California\'s population, commerce and settlement are transformed forever, and the state is connected to the rest of the nation like never before.", "But the spike does not tell the whole story. Behind it stand thousands of Chinese laborers, whose work was essential to the Central Pacific Rail Road. Their lives and labor built this railroad.", "In 1874, the Capitol is declared complete, at a cost of about two and a half million dollars. That’s over fifty three million dollars as of 2026.", "Governor Newton Booth reduces state debt and supports reform of California\'s laws. He becomes associated with the anti-monopoly movement, a political challenge with the enormous political influence of the railroad corporations. Soon after, he resigns, and is elected to the United States Senate.", "Looking over to your left you will see California\'s new constitution.", "In 1879, California wrote a new constitution. Among its provisions, it declares Sacramento the seat of the state\'s government.", " But this document also reveals a darker chapter. Article XIX (19) contains explicitly anti-Chinese provisions, restricting employment and immigration. The same state that relied on Chinese labor to build its future now wrote discrimination into its founding law.", "By the 1890s, the struggle over railroad power was still unresolved. Governor James Budd campaigns against the political power of the Southern Pacific Railroad.", "His administration created the California Bureau of Highways, an early ancestor of today\'s Caltrans. The state acquired the Tahoe Wagon Road, an important early step toward a state highway system. Budd also works to reduce state expenses and restructure state finances.", "As we come to an end of this era we reflect back on California\'s success and its failures. Please feel free to look around and interact with all the artifacts on display. ")
+captionLabel = NodePath("SubViewport/Label")
+
+[node name="SubViewport" type="SubViewport" parent="RotationObject/CaptionObject" unique_id=635410540]
+transparent_bg = true
+size = Vector2i(921, 908)
+
+[node name="Label" type="Label" parent="RotationObject/CaptionObject/SubViewport" unique_id=1627273895]
+offset_right = 927.0
+offset_bottom = 792.0
+label_settings = SubResource("LabelSettings_kvsxp")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+max_lines_visible = 9
+
+[connection signal="ObjectInteractedWith" from="GramophoneInteractable" to="NarrationSequenceManager" method="StartNarration"]
+[connection signal="ObjectInteractedWith" from="GramophoneInteractable" to="RotationObject/CaptionObject" method="StartDisplayCaptions"]

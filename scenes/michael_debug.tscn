@@ -39,18 +39,6 @@ size = Vector2(40, 40)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_al6tu"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ajqig"]
-viewport_path = NodePath("XROrigin3D/XRCamera3D/UIPlane/SubViewport")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uniyn"]
-resource_local_to_scene = true
-transparency = 1
-albedo_texture = SubResource("ViewportTexture_ajqig")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_axbg7"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_uniyn")
-
 [sub_resource type="BoxMesh" id="BoxMesh_al6tu"]
 lightmap_size_hint = Vector2i(22, 29)
 material = ExtResource("5_ocqdx")
@@ -239,9 +227,6 @@ sceneToSpawn = ExtResource("12_axbg7")
 [node name="XrController" parent="." unique_id=1912324114 instance=ExtResource("3_bm73g")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2541425, 0.00054997206, -0.60845613)
 
-[node name="UIPlane" parent="XrController/XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(1912324114, 2010420355) index="0" unique_id=298072856]
-mesh = SubResource("PlaneMesh_axbg7")
-
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=467343002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37284803, -0.13505566, -0.24005985)
 collision_layer = 2
@@ -324,5 +309,3 @@ max_lines_visible = 9
 
 [connection signal="ObjectInteractedWith" from="GramophoneInteractable" to="NarrationSequenceManager" method="StartNarration"]
 [connection signal="ObjectInteractedWith" from="GramophoneInteractable" to="RotationObject/CaptionObject" method="StartDisplayCaptions"]
-
-[editable path="XrController"]
