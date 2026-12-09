@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://5xxavjknn2ch" path="res://materials/frameTextures/textures/Noot/Painting_low_Painting_BaseColor.1001.png" id="12_4i1j3"]
 [ext_resource type="Texture2D" uid="uid://chh1ra581ubqs" path="res://materials/frameTextures/textures/James/Painting_low_Painting_Metallic.1001.png" id="13_e3fjy"]
 [ext_resource type="Texture2D" uid="uid://b4r8va6bgy7pm" path="res://materials/frameTextures/textures/James/Painting_low_Painting_Normal.1001.png" id="14_p1g8e"]
+[ext_resource type="Script" uid="uid://bcehcu1dc0aht" path="res://Joy/Scripts/TextStaticObject.cs" id="15_4i1j3"]
 [ext_resource type="Texture2D" uid="uid://clix86tap2v8s" path="res://materials/frameTextures/textures/James/Painting_low_Painting_Roughness.1001.png" id="15_t2nj2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dguxe"]
@@ -190,6 +191,14 @@ mesh = SubResource("ArrayMesh_qwgrf")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Painting_low" unique_id=1101823084]
 libraries/ = SubResource("AnimationLibrary_g8ftf")
 
+[node name="TextAndReference" type="Marker3D" parent="." unique_id=1287197059 node_paths=PackedStringArray("interactScript")]
+script = ExtResource("15_4i1j3")
+objectTitle = "Newton Booth"
+objectParagraphs = PackedStringArray("11th Governor of California (1871–1875)", "Newton Booth was raised in Indiana. He graduated from Asbury College in 1846 and then studied law. Booth moved to California in 1850 where he enjoyed success as a merchant and wholesale grocer before beginning his political career. Described as “above average in height, the slender and angular Booth had dark brown hair, blues eyes and wore a full beard. He dressed faultlessly and possessed agreeable and winning manners.”", "In 1863, Booth served one year as State Senator. He was sworn into office as Governor on December 8, 1871. Construction of the state capitol completed and the state debt decreased during his term as Governor. In 1873, Booth helped organize a new independent republican political party, the “Dolly Vardens.” The name, Dolly Vardens, came from a calico pattern of the time that was composed of many different colors and figures. Since this new political party was made up of a mix of “sore heads from any party or by any name,” the name seemed appropriate. With the support of the Dolly Vardens, Booth was elected to the U.S. Senate. He controversially remained in office as Governor until his swearing-in ceremony as Senator 18 months later. This questionable move prompted an attempt to amend the state constitution to prevent similar situations from occurring in the future.", "A bachelor while in office, Booth married the widow of his former business partner in 1892. He died only five months later. Booth, considered one of the great public speakers of his day, died of cancer of the tongue.")
+objectSubheading = PackedInt32Array(1, 0, 0, 0)
+interactScript = NodePath("..")
+
+[connection signal="ObjectInteractedWith" from="." to="TextAndReference" method="InteractedWith"]
 [connection signal="OffHovered" from="HighlightVolume" to="." method="SetIsHoveringFalse"]
 [connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="SetIsHoveringTrue"]
 [connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]

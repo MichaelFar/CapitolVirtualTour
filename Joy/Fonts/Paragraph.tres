@@ -5,4 +5,5 @@
 [resource]
 font = ExtResource("1_uc15t")
 font_size = 17
+font_color = Color(0.16078432, 0.19215687, 0.24313726, 1)
 outline_color = Color(0, 0, 0, 1)

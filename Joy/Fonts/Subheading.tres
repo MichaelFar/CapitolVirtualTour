@@ -5,3 +5,4 @@
 [resource]
 font = ExtResource("1_4dau5")
 font_size = 27
+font_color = Color(0.16078432, 0.19215687, 0.24313726, 1)

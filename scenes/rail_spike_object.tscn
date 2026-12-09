@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://6apmtb3y7oqy" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_normal.png" id="4_528ld"]
 [ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="5_sqay0"]
 [ext_resource type="AudioStream" uid="uid://cqc8oq742a0ln" path="res://audio/REALMETALSPIKE.mp3" id="7_u7yyv"]
+[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://Joy/Scripts/TextObject.cs" id="8_528ld"]
 
 [sub_resource type="Shader" id="Shader_wvuen"]
 resource_local_to_scene = true
@@ -117,8 +118,16 @@ shape = SubResource("BoxShape3D_al6tu")
 stream = ExtResource("7_u7yyv")
 max_distance = 2.0
 
+[node name="TextInfo" type="Marker3D" parent="." unique_id=1528516720 node_paths=PackedStringArray("itemScript")]
+script = ExtResource("8_528ld")
+objectTitle = "The Golden Spike"
+objectParagraphs = PackedStringArray("On May 10, at Promontory Summit, Central Pacific Railroad president and former governor Leland Stanford drove the ceremonial last spike into the tracks. Connecting California to the rest of the United States.", "California\'s population, commerce and settlement are transformed forever, and the state is connected to the rest of the nation like never before.", "But the spike does not tell the whole story. Behind it stand thousands of Chinese laborers, whose work was essential to the Central Pacific Rail Road. Their lives and labor built this railroad.", "The original golden spike was removed, and replaced with a painted one as they feared it would be stolen.")
+objectSubheading = PackedInt32Array(0, 0, 0, 0)
+itemScript = NodePath("..")
+
 [connection signal="CollidedWithSomething" from="." to="AudioStreamPlayer3D" method="play"]
 [connection signal="PickedUpStateChanged" from="." to="HighlightVolume" method="SetCanHover"]
+[connection signal="PickedUpStateChanged" from="." to="TextInfo" method="SendPickupData"]
 [connection signal="body_entered" from="." to="." method="OnCollideWithSomething"]
 [connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="ReceiveShapeCast"]
 [connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]

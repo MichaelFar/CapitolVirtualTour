@@ -34,6 +34,10 @@ public partial class StaticInteract : MeshInstance3D, IInteractable
 		}
 	}
 
+	public bool GetIsHovering(){
+		return isHovering;
+	}
+
     public void OnInteract(Node3D reparent_object, Node interaction_source)
     {
 		hoverCheck = interaction_source as HoverChecker;

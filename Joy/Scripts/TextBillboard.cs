@@ -1,14 +1,26 @@
 using Godot;
 using System;
-public partial class TextBillboard : MeshInstance3D, IInteractable
+using System.Collections;
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+public partial class TextBillboard : Marker3D
 {
 	private PackedScene paragraphScene = GD.Load<PackedScene>("res://Joy/Scenes/paragraph.tscn");
 
 	[Export]
-	private string title;
+	public XRController3D leftController;
 
 	[Export]
-	private string[] paragraphs;
+	public string title;
+
+	[Export]
+	private Label headerLabel;
+
+	[Export]
+	public string[] paragraphs;
+	[Export]
+	public int[] subheading;
 
 	[Export]
 	private VBoxContainer vbox;
@@ -19,54 +31,83 @@ public partial class TextBillboard : MeshInstance3D, IInteractable
 	[Export]
 	private ScrollContainer scroll;
 
+	[Export]
+	private AnimationPlayer animation;
+
+	[Export]
+	private Godot.Timer timer;
+
+	private bool opened;
+	private bool delay;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var titleNode = paragraphScene.Instantiate();
-		Label titleLabel = titleNode as Label;
-		titleLabel.Text = title;
-		titleLabel.LabelSettings = labelSet[1];
-		vbox.AddChild(titleLabel);
+		Hide();
+		TextSingleton.Instance.textBillboard = this;
+	}
 
-		
+	public void DoReady(string title, string[] paragraphs, int[] subheading)
+	{
+		Show();
+		opened = false;
 
-		foreach(string lines in paragraphs){
+		headerLabel.Text = title;
+
+		for (int i = 0; i < paragraphs.Length; i++)
+		{
 			var labelNode = paragraphScene.Instantiate();
 			Label newLabel = labelNode as Label;
-			newLabel.Text = lines;
-			newLabel.LabelSettings = labelSet[0];
+			newLabel.Text = paragraphs[i];
+			newLabel.LabelSettings = labelSet[subheading[i]];
 			vbox.AddChild(newLabel);
 		}
 	}
 
+	public void PutAway(){
+		animation.PlayBackwards("Shrink_Animation");
+		opened = false;
+		Hide();
+	}
+
+	private void StartDelay()
+    {
+        delay = true;
+        timer.Start();
+    }
+
+	int counter = 0;
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+	
+		if(leftController == null || Visible == false){
+		}
+		else{
+			if(leftController.IsButtonPressed("trigger_click") && !delay){
+			StartDelay();
+			if(opened){
+				animation.PlayBackwards("Shrink_Animation");
+				opened = false;
+			}
+			else{
+				animation.Play("Shrink_Animation");
+				opened = true;
+			}
+		}
+		
+
+		if(opened){
+			if(leftController.IsButtonPressed("primary")){
+				scroll.ScrollVertical -= (int)(leftController.GetVector2("primary").Y * 6);
+			}
+		}
+		}		
+
 	}
+	
 
-    public void OnInteract(Node3D interaction_source)
-    {
-        scroll.ScrollVertical += 1;
-    }
-
-    public bool CanInteract()
-    {
-        return true;
-    }
-
-    public void SetCanInteract(bool new_value)
-    {
-    }
-
-    public void OnRelease()
-    {
-         scroll.ScrollVertical = 0;
-    }
-
-    public void OnInteract(Node3D reparent_object, Node interaction_source)
-    {
-        scroll.ScrollVertical += 1;
-    }
-
+	private void _on_timer_timeout(){
+		delay = false;
+	}
 }

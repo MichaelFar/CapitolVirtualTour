@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://by8resipnn3qt" path="res://materials/texturesRock-20261207T210329Z-1-001/texturesRock/Rock_Granite Block PBR1_Normal.1001.png" id="6_pdrff"]
 [ext_resource type="Texture2D" uid="uid://x4c6utxnh1fu" path="res://materials/texturesRock-20261207T210329Z-1-001/texturesRock/Rock_Granite Block PBR1_Roughness.1001.png" id="7_8vfbl"]
 [ext_resource type="AudioStream" uid="uid://qp56o4dryroh" path="res://audio/Rock on table.mp3" id="8_lru3d"]
+[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://Joy/Scripts/TextObject.cs" id="9_6ibxh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wd65j"]
 size = Vector3(0.12772217, 0.13013916, 0.14429931)
@@ -131,8 +132,16 @@ libraries/ = SubResource("AnimationLibrary_hpdx0")
 stream = ExtResource("8_lru3d")
 max_distance = 2.0
 
+[node name="TextInfo" type="Marker3D" parent="." unique_id=224853853 node_paths=PackedStringArray("itemScript")]
+script = ExtResource("9_6ibxh")
+objectTitle = "Granite Block"
+objectParagraphs = PackedStringArray("After overcoming the challenge of creating a stable government during the Gold Rush, California faced another daunting task – the construction of a permanent Capitol. Work on the Capitol building began just as the United States was thrown into the devastating conflict of the Civil War. Against this violent backdrop, Californians still found the courage to move forward with the largest construction project of its day in the American West. Their efforts paid off in 1874, when citizens of the Golden State could look proudly upon the completed Capitol, made from the state’s own stone, clay, and timber.", "First Sacramento Site", "In 1856, Sacramentans selected a city block, bounded by I, J, 9th, and 10th Streets, as the future location of the Capitol building. Construction was halted after only 11 days due to legal challenges. Control of the site reverted back to the city, and the location became a public plaza instead.", "Fearing that Sacramento’s position as the capital of California was in jeopardy, the Legislature pushed forward legislation that finally secured the city’s designation as the permanent seat of the state government. Four blocks were purchased to serve as the new site for the Capitol building: between L, M, 10th, and 12th Streets.", "Several competing designs were submitted for the Capitol structure. Those drafted by Miner F. Butler, the first of seven architects who would work on the project, were accepted. Reuben Clark – who drew Butler’s original plans – quickly took over from him as the next architect.", "It would take 14 tumultuous years to complete the construction of the Capitol.")
+objectSubheading = PackedInt32Array(0, 1, 0, 0, 0, 0)
+itemScript = NodePath("..")
+
 [connection signal="CollidedWithSomething" from="." to="AudioStreamPlayer3D" method="play"]
 [connection signal="PickedUpStateChanged" from="." to="HighlightVolume" method="SetCanHover"]
+[connection signal="PickedUpStateChanged" from="." to="TextInfo" method="SendPickupData"]
 [connection signal="body_entered" from="." to="." method="OnCollideWithSomething"]
 [connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]
 [connection signal="ShapeCastTriggered" from="HighlightVolume" to="." method="OnInteract"]

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://wxhw1doiyxeo" path="res://materials/paperTextures/textures/1001_Roughness.png" id="5_xyyt5"]
 [ext_resource type="AudioStream" uid="uid://c5mm7c6oopkqu" path="res://audio/paper table.mp3" id="6_0e00w"]
 [ext_resource type="Script" uid="uid://dayowdewkn7ik" path="res://scripts/HoverVolume.cs" id="6_puxoj"]
+[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://Joy/Scripts/TextObject.cs" id="7_xyyt5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wd65j"]
 size = Vector3(0.26687926, 0.009692383, 0.19918136)
@@ -122,7 +123,15 @@ libraries/ = SubResource("AnimationLibrary_58m1g")
 stream = ExtResource("6_0e00w")
 max_distance = 2.0
 
+[node name="TextInfo" type="Marker3D" parent="." unique_id=1664129784 node_paths=PackedStringArray("itemScript")]
+script = ExtResource("7_xyyt5")
+objectTitle = "California's Constitution"
+objectParagraphs = PackedStringArray("California\'s constitution was ratified on May 7th 1879", "It was signed by a grand total of 48 delegates from all over California", "We would write the whole thing here, but it is waaaaay too long.", "Go buy a copy at the gift shop")
+objectSubheading = PackedInt32Array(0, 0, 1, 0)
+itemScript = NodePath("..")
+
 [connection signal="CollidedWithSomething" from="." to="AudioStreamPlayer3D" method="play"]
+[connection signal="PickedUpStateChanged" from="." to="." method="GetIsPickedUp"]
 [connection signal="PickedUpStateChanged" from="." to="HighlightVolume" method="SetCanHover"]
 [connection signal="body_entered" from="." to="." method="OnCollideWithSomething"]
 [connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="ReceiveShapeCast"]

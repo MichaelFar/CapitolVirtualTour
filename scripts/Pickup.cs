@@ -60,6 +60,10 @@ public partial class Pickup : RigidBody3D, IInteractable
 		
     }
 
+	public bool GetIsPickedUp(){
+		return isPickedUp;
+	}
+
     public bool CanInteract()
     {
         return !isPickedUp;
