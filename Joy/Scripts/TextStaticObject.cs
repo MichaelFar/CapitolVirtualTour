@@ -16,7 +16,7 @@ public partial class TextStaticObject : Marker3D
 	[Export]
 	private StaticInteract interactScript;
 
-	private async Task InteractedWith(){
+	private void InteractedWith(){
 		TextSingleton.Instance.textBillboard.DoReady(objectTitle, objectParagraphs, objectSubheading);
 	}
 }

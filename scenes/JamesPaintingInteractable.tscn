@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://chh1ra581ubqs" path="res://materials/frameTextures/textures/James/Painting_low_Painting_Metallic.1001.png" id="13_cvjhm"]
 [ext_resource type="Texture2D" uid="uid://b4r8va6bgy7pm" path="res://materials/frameTextures/textures/James/Painting_low_Painting_Normal.1001.png" id="14_eq4f7"]
 [ext_resource type="Texture2D" uid="uid://clix86tap2v8s" path="res://materials/frameTextures/textures/James/Painting_low_Painting_Roughness.1001.png" id="15_dwrjr"]
+[ext_resource type="Script" uid="uid://bcehcu1dc0aht" path="res://Joy/Scripts/TextStaticObject.cs" id="15_eu3nv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dguxe"]
 size = Vector3(3.5761414, 2.8711548, 1)
@@ -190,6 +191,14 @@ mesh = SubResource("ArrayMesh_qwgrf")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Painting_low" unique_id=1101823084]
 libraries/ = SubResource("AnimationLibrary_g8ftf")
 
+[node name="TextAndReference" type="Marker3D" parent="." unique_id=1588698303 node_paths=PackedStringArray("interactScript")]
+script = ExtResource("15_eu3nv")
+objectTitle = "James Budd"
+objectParagraphs = PackedStringArray("19th Governor of California (1895–1899)", "In 1858, the Budd family moved from Wisconsin and resided first in Old Liberty, then Woodbridge. They finally settled in Stockton in 1861. Budd graduated with the first four-year class from the University of California at Berkeley in 1873, the same year he married Inez A. Merrill. After graduating from college, he studied law in his father’s office and was admitted to the bar in 1874.", "Budd always had a strong interest in politics. In 1882, Budd accepted his party’s nomination as congressman for his district. It was believed that Budd had little chance of winning the seat, but he conducted a whirlwind campaign by buckboard, a type of carriage, from house to house. He defeated his opponent by a vote of 20,229 to 19,246.", "In 1894, Budd was selected as the democratic gubernatorial candidate. In protest of the Southern Pacific Railroad, Budd campaigned for Governor by again using a buckboard carriage. Though touted as a hero during his campaign (when he put out a fire at a meeting and later saved a girl from a kicking horse), his efforts were slightly marred by the rehashing of an old scandal. Budd survived the scandal and was the only Democrat to win state office that year.", "Budd died at the age of 57. At Budd’s funeral, Governor James Gillett stated that, “…he was one of California’s best Governors and was always fearless and independent in the discharge of his duties.”")
+objectSubheading = PackedInt32Array(1, 0, 0, 0, 0)
+interactScript = NodePath("..")
+
+[connection signal="ObjectInteractedWith" from="." to="TextAndReference" method="InteractedWith"]
 [connection signal="OffHovered" from="HighlightVolume" to="." method="SetIsHoveringFalse"]
 [connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="SetIsHoveringTrue"]
 [connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b288h6v0ohqg0" path="res://materials/frameTextures/textures/Painting_low_Mat01_Metallic.1001.png" id="8_16c7j"]
 [ext_resource type="Texture2D" uid="uid://cihaj06aw4ftk" path="res://materials/frameTextures/textures/Painting_low_Mat01_Normal.1001.png" id="10_elttf"]
 [ext_resource type="Texture2D" uid="uid://dvlt6m4giyniq" path="res://materials/frameTextures/textures/Painting_low_Mat01_Roughness.1001.png" id="11_8frhu"]
+[ext_resource type="Script" uid="uid://bcehcu1dc0aht" path="res://Joy/Scripts/TextStaticObject.cs" id="12_5q7b2"]
 [ext_resource type="Material" uid="uid://bik8mkjidm0te" path="res://materials/frameTextures/textures/Downey/DowneyMat.tres" id="12_o837o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dguxe"]
@@ -177,6 +178,14 @@ mesh = SubResource("ArrayMesh_qwgrf")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Painting_low" unique_id=1101823084]
 libraries/ = SubResource("AnimationLibrary_g8ftf")
 
+[node name="TextAndReference" type="Marker3D" parent="." unique_id=654362658 node_paths=PackedStringArray("interactScript")]
+script = ExtResource("12_5q7b2")
+objectTitle = "James Budd"
+objectParagraphs = PackedStringArray("7th Governor of California (1860–1862)", "California’s first foreign-born Governor, John Downey was born in Ireland in 1827. Downey came to America when he was 15 years old. In 1846, Downey owned and operated a pharmacy in Cincinnati in partnership with John Darling. In 1849, lured by gold, Downey moved to Grass Valley where he mined for a brief time. By December 1850, Downey and James P. McFarland had opened a drug store in the Los Angeles area. His businesses did very well in Southern California, where the town of Downey is named after him. He served on the L.A. Common Council prior to his election to the State Assembly.", "After only five days as Lt. Governor, Downey succeeded Milton Latham, who resigned the Governorship in order to fill the U.S. Senate seat of David C. Broderick, who had been killed in a duel. Like Latham, Downey was a Lecompton (pro-Southern) Democrat. Downey’s veto of the “bulkhead” bill, which would have allowed ownership of San Francisco’s waterfront by a monopoly, made Downey a hero. However, the issue remained volatile. On a visit to San Francisco, he called a man a “bulkheader” and fists began to fly. The fight was broken up when witnesses restrained Downey’s opponent, crying, “you shan’t strike the Governor!”")
+objectSubheading = PackedInt32Array(1, 0, 0)
+interactScript = NodePath("..")
+
+[connection signal="ObjectInteractedWith" from="." to="TextAndReference" method="InteractedWith"]
 [connection signal="OffHovered" from="HighlightVolume" to="." method="SetIsHoveringFalse"]
 [connection signal="ShapeCastHovering" from="HighlightVolume" to="." method="SetIsHoveringTrue"]
 [connection signal="ShapeCastReleased" from="HighlightVolume" to="." method="OnRelease"]
