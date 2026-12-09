@@ -108,6 +108,7 @@ shape = SubResource("BoxShape3D_wd65j")
 collision_layer = 2
 script = ExtResource("2_w800k")
 highlightMeshNode = NodePath("../MeshInstance3D")
+outlineStrength = 1.02
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HighlightVolume" unique_id=1176088458]
 shape = SubResource("BoxShape3D_al6tu")

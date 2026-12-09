@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ydus4p2n2khk"
+path="res://.godot/imported/Final Script.mp3-3b67480df4292e6fdc8bf938cee864d2.mp3str"
+
+[deps]
+
+source_file="res://audio/Final Script.mp3"
+dest_files=["res://.godot/imported/Final Script.mp3-3b67480df4292e6fdc8bf938cee864d2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

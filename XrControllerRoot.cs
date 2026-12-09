@@ -17,8 +17,8 @@ public partial class XrControllerRoot : Node3D
 
             // Change our main viewport to output to the HMD
             GetViewport().UseXR = true;
-            XRServer.CenterOnHmd(XRServer.RotationMode.ResetButKeepTilt, true);
             
+            XRServer.CenterOnHmd(XRServer.RotationMode.ResetFullRotation, true);
         }
         else
         {
