@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4a4kh1l8t8b"]
 
-[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://Joy/Scripts/TextObject.cs" id="1_sadrr"]
+[ext_resource type="Script" uid="uid://bpf28vdl1yp3e" path="res://scripts/Pickup.cs" id="1_sadrr"]
+[ext_resource type="Script" uid="uid://2n1djkxif6o6" path="res://Joy/Scripts/TextObject.cs" id="2_6cglt"]
 [ext_resource type="Script" uid="uid://dayowdewkn7ik" path="res://scripts/HoverVolume.cs" id="2_udpou"]
 
 [sub_resource type="Shader" id="Shader_42c5h"]
@@ -42,10 +43,17 @@ size = Vector3(0.2, 0.2, 0.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_al6tu"]
 size = Vector3(0.2, 0.2, 0.2)
 
-[node name="BasePickupObject" type="RigidBody3D" unique_id=380460483]
+[node name="TextPickupObject" type="RigidBody3D" unique_id=380460483]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_sadrr")
+
+[node name="TextInfo" type="Marker3D" parent="." unique_id=896042623 node_paths=PackedStringArray("itemScript")]
+script = ExtResource("2_6cglt")
+objectTitle = "Item Name"
+objectParagraphs = PackedStringArray("Whoaaa this is information about the item", "Isn\'t this item awesome?", "This one even has a subheading", "How sanctimonious.")
+objectSubheading = PackedInt32Array(0, 0, 1, 0)
+itemScript = NodePath("..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=58586832]
 mesh = SubResource("BoxMesh_3uhrl")
@@ -61,5 +69,5 @@ highlightMeshNode = NodePath("../MeshInstance3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HighlightVolume" unique_id=1176088458]
 shape = SubResource("BoxShape3D_al6tu")
 
-[connection signal="PickedUpStateChanged" from="." to="." method="_on_picked_up_state_changed"]
 [connection signal="PickedUpStateChanged" from="." to="HighlightVolume" method="SetCanHover"]
+[connection signal="PickedUpStateChanged" from="." to="TextInfo" method="SendPickupData"]

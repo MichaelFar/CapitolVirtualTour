@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://xpro1efchlh5"]
+
+[ext_resource type="Script" uid="uid://cc4j6uqhdl88n" path="res://Joy/Scripts/TextSingleton.cs" id="1_yj3c0"]
+
+[node name="TextSingleton" type="Node3D" unique_id=1510426878]
+script = ExtResource("1_yj3c0")

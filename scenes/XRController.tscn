@@ -505,7 +505,7 @@ subheading = PackedInt32Array(0, 1, 0, 0, 1, 0, 0, 0)
 [node name="HighlightShapeCast2" type="ShapeCast3D" parent="XROrigin3D/LeftHand" unique_id=333696289 node_paths=PackedStringArray("pickupParent", "hand", "handMesh", "objectToFollow")]
 shape = SubResource("BoxShape3D_bwg4x")
 collision_mask = 2
-collide_with_areas = true
+collide_with_bodies = false
 script = ExtResource("2_bwg4x")
 pickupParent = NodePath("../ItemPickupParent")
 hand = NodePath("..")

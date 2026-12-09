@@ -1,7 +1,6 @@
 using Godot;
 using System;
-
-public partial class TextObject : Pickup
+public partial class TextObject : Node3D
 {
 
 	[Export]
@@ -11,13 +10,19 @@ public partial class TextObject : Pickup
 	[Export]
 	private int[] objectSubheading;
 
-	public void PopulateText(){
-		TextBillboard textbox = (GetParent() as LeftHandRef).textRef;
-		textbox.DoReady(objectTitle, objectParagraphs, objectSubheading);
-	}
+	[Export]
+	private Pickup itemScript;
 
-	private void _on_picked_up_state_changed(){
-		PopulateText();
-	}
 
+    private void SendPickupData(bool pickedup){
+		if(itemScript.GetIsPickedUp()){
+			GD.Print("Billboard is active");
+			TextSingleton.Instance.textBillboard.DoReady(objectTitle, objectParagraphs, objectSubheading);
+		}
+		else{
+			GD.Print("No billboard");
+			TextSingleton.Instance.textBillboard.PutAway();
+		}
+		
+	}
 }

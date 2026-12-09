@@ -4,7 +4,7 @@ using System.Collections;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-public partial class TextBillboard : Node
+public partial class TextBillboard : Marker3D
 {
 	private PackedScene paragraphScene = GD.Load<PackedScene>("res://Joy/Scenes/paragraph.tscn");
 
@@ -43,29 +43,13 @@ public partial class TextBillboard : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		DoReady();
+		Hide();
+		TextSingleton.Instance.textBillboard = this;
 	}
-
-	private void DoReady()
-	{
-		opened = true;
-		delay = false;
-
-		headerLabel.Text = title;
-
-		for (int i = 0; i < paragraphs.Length; i++)
-		{
-			var labelNode = paragraphScene.Instantiate();
-			Label newLabel = labelNode as Label;
-			newLabel.Text = paragraphs[i];
-			newLabel.LabelSettings = labelSet[subheading[i]];
-			vbox.AddChild(newLabel);
-		}
-	}
-
 
 	public void DoReady(string title, string[] paragraphs, int[] subheading)
 	{
+		Show();
 		opened = false;
 
 		headerLabel.Text = title;
@@ -81,7 +65,9 @@ public partial class TextBillboard : Node
 	}
 
 	public void PutAway(){
-		
+		animation.PlayBackwards("Shrink_Animation");
+		opened = false;
+		Hide();
 	}
 
 	private void StartDelay()
@@ -90,10 +76,15 @@ public partial class TextBillboard : Node
         timer.Start();
     }
 
+	int counter = 0;
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if(leftController.IsButtonPressed("trigger_click") && !delay){
+	
+		if(leftController == null || Visible == false){
+		}
+		else{
+			if(leftController.IsButtonPressed("trigger_click") && !delay){
 			StartDelay();
 			if(opened){
 				animation.PlayBackwards("Shrink_Animation");
@@ -111,6 +102,7 @@ public partial class TextBillboard : Node
 				scroll.ScrollVertical -= (int)(leftController.GetVector2("primary").Y * 6);
 			}
 		}
+		}		
 
 	}
 	

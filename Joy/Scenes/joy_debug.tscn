@@ -2,9 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://b8mcvert70igg" path="res://shaders/highlightshader.gdshader" id="1_wc674"]
 [ext_resource type="PackedScene" uid="uid://bq0eevv51q703" path="res://scenes/XRController.tscn" id="3_fjov7"]
-[ext_resource type="PackedScene" uid="uid://c4a4kh1l8t8b" path="res://scenes/text_pickup_object.tscn" id="5_fjov7"]
-[ext_resource type="PackedScene" uid="uid://6re0pt737gpr" path="res://Joy/Scenes/text_billboard.tscn" id="5_of3nn"]
-[ext_resource type="PackedScene" uid="uid://bsgbi87xwr6g0" path="res://Joy/Scenes/Watch.tscn" id="7_euqoc"]
+[ext_resource type="PackedScene" uid="uid://chhg4x1bpw081" path="res://scenes/rail_spike_object.tscn" id="4_wc674"]
+[ext_resource type="PackedScene" uid="uid://c4a4kh1l8t8b" path="res://Joy/Scenes/text_pickup_object.tscn" id="5_fjov7"]
+[ext_resource type="PackedScene" uid="uid://xpro1efchlh5" path="res://Joy/Scenes/TextSingleton.tscn" id="5_of3nn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r5aeh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,9 +36,6 @@ next_pass = SubResource("ShaderMaterial_bm73g")
 [sub_resource type="BoxMesh" id="BoxMesh_wd65j"]
 material = SubResource("StandardMaterial3D_ncmou")
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_42c5h"]
-data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_u4pi3"]
 viewport_path = NodePath("SubViewport")
 
@@ -50,11 +47,10 @@ albedo_texture = SubResource("ViewportTexture_u4pi3")
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_10l6v")
 
-[sub_resource type="BoxMesh" id="BoxMesh_jtfgv"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hwv7x"]
-
 [node name="JoyDebug" type="Node3D" unique_id=2004663829]
+
+[node name="TextSingleton" parent="." unique_id=1510426878 instance=ExtResource("5_of3nn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4034805, 1.1920929e-07, -1.2527459)
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=415055716]
 size = Vector2i(1148, 415)
@@ -96,19 +92,6 @@ mesh = SubResource("PlaneMesh_wd65j")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1299692092]
 shape = SubResource("WorldBoundaryShape3D_al6tu")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1322266762]
-transform = Transform3D(3.9704275, 0, 0, 0, 0.22209531, 0, 0, 0, 1, 0, 0.541476, 1.5933745)
-mesh = SubResource("BoxMesh_wd65j")
-
-[node name="HighlightVolume" type="Area3D" parent="MeshInstance3D2" unique_id=822356321]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/HighlightVolume" unique_id=1774335778]
-shape = SubResource("ConcavePolygonShape3D_42c5h")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1349121190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.541476, -1.9631681)
-mesh = SubResource("BoxMesh_wd65j")
-
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1565591033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0334508, 0.541476, 0.08432031)
 mesh = SubResource("BoxMesh_wd65j")
@@ -124,27 +107,8 @@ mesh = SubResource("PlaneMesh_01xyt")
 transform = Transform3D(0.0010597892, -0.3295321, 0.9441438, 0.00036989534, 0.94414437, 0.3295319, -0.99999934, 0, 0.0011224863, -0.97396815, 1.593965, 0)
 current = true
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=852508424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7694168, 0.5176611, -1.9366512)
-mesh = SubResource("BoxMesh_jtfgv")
+[node name="TextPickupObject" parent="." unique_id=380460483 instance=ExtResource("5_fjov7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2414105, 0.09999988, -0.7494622)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D6" unique_id=929850816]
-disable_mode = 1
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D6/StaticBody3D" unique_id=50895848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.016711712)
-shape = SubResource("BoxShape3D_hwv7x")
-
-[node name="Watch" parent="." unique_id=368534118 instance=ExtResource("7_euqoc")]
-transform = Transform3D(0.8027834, 0, 0.5962707, 0, 1, 0, -0.5962707, 0, 0.8027834, -3.4938352, 0.5000001, -2.4285247)
-
-[node name="TextBillboard" parent="." unique_id=800540322 instance=ExtResource("5_of3nn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4690897, 0.5791153, 0.55271125)
-paragraphs = PackedStringArray("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "This is a different section", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.")
-subheading = PackedInt32Array(0, 0, 0, 1, 0, 0, 0, 0)
-
-[node name="BasePickupObject" parent="." unique_id=380460483 instance=ExtResource("5_fjov7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3175669, 0.1, -0.77026725)
-objectTitle = "Picked Up Object"
-objectParagraphs = PackedStringArray("Wow, this text is different!", "Oh my goodness!", "Look at this!", "Isn\'t that nuts?")
-objectSubheading = PackedInt32Array(0, 0, 1, 0)
+[node name="RailSpikePickup" parent="." unique_id=455731930 instance=ExtResource("4_wc674")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2357853, 0.10000012, -0.7033647)
