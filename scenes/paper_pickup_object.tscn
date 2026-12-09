@@ -128,7 +128,7 @@ script = ExtResource("7_xyyt5")
 objectTitle = "California's Constitution"
 objectParagraphs = PackedStringArray("California\'s constitution was ratified on May 7th 1879", "It was signed by a grand total of 48 delegates from all over California", "We would write the whole thing here, but it is waaaaay too long.", "Go buy a copy at the gift shop")
 objectSubheading = PackedInt32Array(0, 0, 1, 0)
-itemScript = NodePath("")
+itemScript = NodePath("..")
 
 [connection signal="CollidedWithSomething" from="." to="AudioStreamPlayer3D" method="play"]
 [connection signal="PickedUpStateChanged" from="." to="." method="GetIsPickedUp"]

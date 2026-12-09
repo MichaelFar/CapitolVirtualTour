@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c4a4kh1l8t8b" path="res://Joy/Scenes/text_pickup_object.tscn" id="5_fjov7"]
 [ext_resource type="PackedScene" uid="uid://xpro1efchlh5" path="res://Joy/Scenes/TextSingleton.tscn" id="5_of3nn"]
 [ext_resource type="PackedScene" uid="uid://dmselrncuindk" path="res://Joy/Scenes/static_interactable_text.tscn" id="6_fjov7"]
+[ext_resource type="PackedScene" uid="uid://jhk4ugvuwsja" path="res://scenes/NootPaintingInteractable.tscn" id="7_euqoc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r5aeh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -112,7 +113,10 @@ current = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2414105, 0.09999988, -0.7494622)
 
 [node name="RailSpikePickup" parent="." unique_id=455731930 instance=ExtResource("4_wc674")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2357853, 0.10000012, -0.7033647)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040713906, 0.10000024, -0.4694357)
 
 [node name="StaticInteractableText" parent="." unique_id=1751873240 instance=ExtResource("6_fjov7")]
 transform = Transform3D(0.204, 0, 0, 0, 0.2, 0, 0, 0, 0.229, 0.20948958, 0.1, 0.047388077)
+
+[node name="NootPaintingInteractable" parent="." unique_id=102977780 instance=ExtResource("7_euqoc")]
+transform = Transform3D(-8.917123e-09, 0, 0.229, 0, 0.2, 0, -0.204, 0, -1.0009908e-08, -0.8624866, 0, -0.09610784)
