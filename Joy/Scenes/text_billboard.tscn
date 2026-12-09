@@ -10,22 +10,28 @@ viewport_path = NodePath("Header/SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15wcp"]
 resource_local_to_scene = true
+shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_tf4tb")
+disable_receive_shadows = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hwv7x"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_15wcp")
+size = Vector2(3, 2)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_a2cs5"]
 viewport_path = NodePath("Header/Body/SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1130"]
 resource_local_to_scene = true
+shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_a2cs5")
+disable_receive_shadows = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_afj6i"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_b1130")
+size = Vector2(3, 2)
 
 [sub_resource type="Animation" id="Animation_15wcp"]
 resource_name = "Shrink_Animation"

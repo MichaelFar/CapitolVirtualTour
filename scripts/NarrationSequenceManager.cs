@@ -7,7 +7,7 @@ public partial class NarrationSequenceManager : Node3D
 	[Export]
 	public AnimationPlayer animationPlayer;
 	[Export]
-	public AudioStreamPlayer3D audioPlayer;
+	public AudioStreamPlayer audioPlayer;
 	[Export]
 	public AudioStreamPlayer musicLoop;
 	public override void _Ready()

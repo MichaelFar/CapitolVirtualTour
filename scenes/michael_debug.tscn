@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://baw0rw5kikspq"]
 
+[ext_resource type="PackedScene" uid="uid://xpro1efchlh5" path="res://Joy/Scenes/TextSingleton.tscn" id="1_ajqig"]
 [ext_resource type="Material" uid="uid://dncpmixxwoldn" path="res://materials/plank_flooring_04_2k/floor_mat.tres" id="2_tksun"]
 [ext_resource type="PackedScene" uid="uid://bq0eevv51q703" path="res://scenes/XRController.tscn" id="3_bm73g"]
 [ext_resource type="Material" uid="uid://cgwg61vrm0li2" path="res://materials/wood_table_001_2k/DeskWoodMat.tres" id="5_ocqdx"]
@@ -187,6 +188,8 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="MichaelDebug" type="Node3D" unique_id=2004663829]
 
+[node name="TextSingleton" parent="." unique_id=1510426878 instance=ExtResource("1_ajqig")]
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=374733017]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
@@ -225,7 +228,7 @@ transform = Transform3D(0.17666918, 0, 0.1145, 0, 0.2, 0, -0.102, 0, 0.19831982,
 sceneToSpawn = ExtResource("12_axbg7")
 
 [node name="XrController" parent="." unique_id=1912324114 instance=ExtResource("3_bm73g")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2541425, 0.00054997206, -0.60845613)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2541425, 0.00054997206, -0.3281523)
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=467343002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37284803, -0.13505566, -0.24005985)
@@ -277,8 +280,7 @@ musicLoop = NodePath("NewYorkMilitaryBandAndTheAmericanQuartetPatrioticSongsOfAm
 [node name="AnimationPlayer" type="AnimationPlayer" parent="NarrationSequenceManager" unique_id=1939031812]
 libraries/ = SubResource("AnimationLibrary_k7oxe")
 
-[node name="FinalScript" type="AudioStreamPlayer3D" parent="NarrationSequenceManager" unique_id=905309154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.61817, 1.0942475, -0.4164483)
+[node name="FinalScript" type="AudioStreamPlayer" parent="NarrationSequenceManager" unique_id=1496743697]
 stream = ExtResource("20_kvsxp")
 
 [node name="NewYorkMilitaryBandAndTheAmericanQuartetPatrioticSongsOfAmerica" type="AudioStreamPlayer" parent="NarrationSequenceManager" unique_id=551429599]

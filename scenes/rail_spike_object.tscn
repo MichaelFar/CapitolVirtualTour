@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bpf28vdl1yp3e" path="res://scripts/Pickup.cs" id="1_1uccc"]
 [ext_resource type="Texture2D" uid="uid://dlgafucc024cl" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_albedo.jpeg" id="2_lcew4"]
 [ext_resource type="Script" uid="uid://dayowdewkn7ik" path="res://scripts/HoverVolume.cs" id="2_w800k"]
-[ext_resource type="Texture2D" uid="uid://c12eu0sitewca" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_metallic.jpeg" id="3_u7yyv"]
 [ext_resource type="Texture2D" uid="uid://6apmtb3y7oqy" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_normal.png" id="4_528ld"]
 [ext_resource type="Texture2D" uid="uid://1hhojjp8isnu" path="res://materials/Spike textures-20261201T223324Z-1-001/Spike textures/Spike_roughness.jpeg" id="5_sqay0"]
 [ext_resource type="AudioStream" uid="uid://cqc8oq742a0ln" path="res://audio/REALMETALSPIKE.mp3" id="7_u7yyv"]
@@ -39,10 +38,10 @@ resource_local_to_scene = true
 resource_name = "Spike"
 next_pass = SubResource("ShaderMaterial_ptpvg")
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_color = Color(1, 0.90588236, 0, 1)
 albedo_texture = ExtResource("2_lcew4")
 metallic = 1.0
-metallic_texture = ExtResource("3_u7yyv")
+roughness = 0.78
 roughness_texture = ExtResource("5_sqay0")
 emission_enabled = true
 normal_enabled = true

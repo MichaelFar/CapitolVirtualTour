@@ -53,7 +53,14 @@ public partial class TextBillboard : Marker3D
 		opened = false;
 
 		headerLabel.Text = title;
-
+		foreach(Node i in vbox.GetChildren())
+		{
+			Label potential_label = i as Label;
+			if(potential_label != null)
+			{
+				potential_label.QueueFree();
+			}
+		}
 		for (int i = 0; i < paragraphs.Length; i++)
 		{
 			var labelNode = paragraphScene.Instantiate();
